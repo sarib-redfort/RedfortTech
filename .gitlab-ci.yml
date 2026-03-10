@@ -1,32 +1,19 @@
 stages:
   - deploy
 
-variables:
-  DEPLOY_PATH: "/home/sites/redforttech.com/public_html"
-
-deploy_production:
+deploy:
   stage: deploy
-  only:
-    - main
-  tags:
-    - shell
-  before_script:
-    - eval $(ssh-agent -s)
-    - cat "$SSH_DEPLOY_KEY" | ssh-add -
-    - mkdir -p ~/.ssh
-    - echo "StrictHostKeyChecking no" >> ~/.ssh/ssh_config
+  tags: [shell]
   script:
+    - echo "Deploying ${CI_PROJECT_NAME} to 20i hosting..."
     - rsync -avz --delete
-        --exclude=".git"
-        --exclude=".gitlab-ci.yml"
-        --exclude="wp-config.php"
-        --exclude="wp-content/uploads"
-        --exclude="wp-content/cache"
-        --exclude="wp-content/backups"
-        --exclude=".htaccess"
-        --exclude=".env"
-        -e "ssh -p ${SSH_PORT:-22}"
-        ./ ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/
+        --exclude='.git'
+        --exclude='.gitlab-ci.yml'
+        --exclude='README.md'
+        -e "ssh -i /home/shahrukh/.ssh/id_deploy_20i -o StrictHostKeyChecking=no"
+        ./ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/
+    - echo "Deploy complete"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   environment:
     name: production
-    url: https://redforttech.com
