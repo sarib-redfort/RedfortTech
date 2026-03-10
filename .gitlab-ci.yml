@@ -1,0 +1,32 @@
+stages:
+  - deploy
+
+variables:
+  DEPLOY_PATH: "/home/sites/redforttech.com/public_html"
+
+deploy_production:
+  stage: deploy
+  only:
+    - main
+  tags:
+    - shell
+  before_script:
+    - eval $(ssh-agent -s)
+    - cat "$SSH_DEPLOY_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - echo "StrictHostKeyChecking no" >> ~/.ssh/ssh_config
+  script:
+    - rsync -avz --delete
+        --exclude=".git"
+        --exclude=".gitlab-ci.yml"
+        --exclude="wp-config.php"
+        --exclude="wp-content/uploads"
+        --exclude="wp-content/cache"
+        --exclude="wp-content/backups"
+        --exclude=".htaccess"
+        --exclude=".env"
+        -e "ssh -p ${SSH_PORT:-22}"
+        ./ ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/
+  environment:
+    name: production
+    url: https://redforttech.com
