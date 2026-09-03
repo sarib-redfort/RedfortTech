@@ -1,0 +1,40 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Homepage = void 0;
+class Homepage {
+    id;
+    heroHeading;
+    heroDescription;
+    heroImage;
+    trustedHeading;
+    trustedDescription;
+    aboutHeading;
+    aboutDescription;
+    aboutImage;
+    servicesHeading;
+    servicesDescription;
+    whyChooseHeading;
+    whyChooseDescription;
+    globalClients;
+    activeCountries;
+    engineersCount;
+    uptimeSla;
+    engagementHeading;
+    engagementDescription;
+    industriesHeading;
+    industriesDescription;
+    caseStudiesHeading;
+    caseStudiesDescription;
+    testimonialsHeading;
+    testimonialsDescription;
+    blogsHeading;
+    blogsDescription;
+    faqHeading;
+    faqDescription;
+    contactHeading;
+    contactDescription;
+    createdAt;
+    updatedAt;
+}
+exports.Homepage = Homepage;
+//# sourceMappingURL=homepage.entity.js.map

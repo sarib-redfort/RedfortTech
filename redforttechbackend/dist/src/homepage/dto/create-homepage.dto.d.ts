@@ -1,0 +1,30 @@
+export declare class CreateHomepageDto {
+    heroHeading: string;
+    heroDescription: string;
+    trustedHeading: string;
+    trustedDescription: string;
+    aboutHeading: string;
+    aboutDescription: string;
+    servicesHeading: string;
+    servicesDescription: string;
+    whyChooseHeading: string;
+    whyChooseDescription: string;
+    globalClients: number;
+    activeCountries: number;
+    engineersCount: number;
+    uptimeSla: number;
+    engagementHeading: string;
+    engagementDescription: string;
+    industriesHeading: string;
+    industriesDescription: string;
+    caseStudiesHeading: string;
+    caseStudiesDescription: string;
+    testimonialsHeading: string;
+    testimonialsDescription: string;
+    blogsHeading: string;
+    blogsDescription: string;
+    faqHeading: string;
+    faqDescription: string;
+    contactHeading: string;
+    contactDescription: string;
+}
