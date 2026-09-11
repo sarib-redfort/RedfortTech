@@ -57,11 +57,8 @@ export const CaseStudiesNewView: React.FC = () => {
   const fetchStudies = async () => {
     try {
       const response = await adminApi.get(API_BASE);
-      console.log('CaseStudies API response:', response.data);
       const data = extractData(response.data);
-      console.log('CaseStudies extracted data:', data);
       const mapped = data.map(mapApiToLocal);
-      console.log('CaseStudies mapped:', mapped);
       setStudies(mapped);
     } catch (err) {
       console.error('CaseStudies fetch error:', err);

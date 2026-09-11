@@ -59,13 +59,9 @@ export const IndustriesCardsView: React.FC = () => {
   // Fetch industries from API on mount
   const fetchIndustries = async () => {
     try {
-      console.log('Fetching industries from:', API_BASE);
       const response = await adminApi.get(API_BASE);
-      console.log('Industries API response:', response.data);
       const data = extractData(response.data);
-      console.log('Extracted industries data:', data);
       const mapped = data.map(mapApiToLocal);
-      console.log('Mapped industries:', mapped);
       setIndustries(mapped);
       updateIndustriesCards(mapped);
     } catch (err: any) {
@@ -91,7 +87,6 @@ export const IndustriesCardsView: React.FC = () => {
     
     // Send categories as individual fields with same name (standard FormData array pattern)
     const categories = formData.tags || formData.categories || [];
-    console.log('Building FormData with categories:', categories);
     categories.forEach((cat) => {
       fd.append('categories', cat);
     });
@@ -111,7 +106,6 @@ export const IndustriesCardsView: React.FC = () => {
     
     // Send categories as individual fields with same name
     const categories = item.tags || item.categories || [];
-    console.log('Building Edit FormData with categories:', categories);
     categories.forEach((cat) => {
       fd.append('categories', cat);
     });
@@ -130,13 +124,6 @@ export const IndustriesCardsView: React.FC = () => {
     setIsSubmitting(true);
     try {
       const fd = buildFormData();
-      console.log('Adding industry with FormData:', {
-        title: formData.name,
-        tagline: formData.tagline,
-        content: formData.description.substring(0, 50) + '...',
-        categories: formData.tags || formData.categories,
-        hasImage: !!imageFile
-      });
       
       await toast.promise(adminApi.post(API_BASE, fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -146,7 +133,6 @@ export const IndustriesCardsView: React.FC = () => {
         error: 'Failed to add industry',
       });
       
-      console.log('Industry added successfully');
       await fetchIndustries();
       setIsAdding(false);
       setFormData(BLANK_FORM);
@@ -223,7 +209,6 @@ export const IndustriesCardsView: React.FC = () => {
   };
 
   const handleView = (item: Industry) => navigate(`/industries/${item.id}`);
-
 
   const columns: ColumnDef<Industry, any>[] = [
     {

@@ -69,13 +69,9 @@ export const ServicesCardsView: React.FC = () => {
   // Fetch services from API on mount
   const fetchServices = async () => {
     try {
-      console.log('Fetching services from:', API_BASE);
       const response = await adminApi.get(API_BASE);
-      console.log('Services API response:', response.data);
       const data = extractData(response.data);
-      console.log('Extracted services data:', data);
       const mapped = data.map(mapApiToLocal);
-      console.log('Mapped services:', mapped);
       setServices(mapped);
       updateServicesCards(mapped);
     } catch (err: any) {
@@ -102,7 +98,6 @@ export const ServicesCardsView: React.FC = () => {
     
     // Send categories as individual fields with same name (standard FormData array pattern)
     const categories = formData.tags || [];
-    console.log('Building FormData with categories:', categories);
     categories.forEach((cat) => {
       fd.append('categories', cat);
     });
@@ -123,7 +118,6 @@ export const ServicesCardsView: React.FC = () => {
     
     // Send categories as individual fields with same name
     const categories = item.tags || [];
-    console.log('Building Edit FormData with categories:', categories);
     categories.forEach((cat) => {
       fd.append('categories', cat);
     });
@@ -151,13 +145,6 @@ export const ServicesCardsView: React.FC = () => {
     setIsSubmitting(true);
     try {
       const fd = buildFormData();
-      console.log('Adding service with FormData:', {
-        title: formData.title,
-        icon: formData.iconName,
-        content: formData.content.substring(0, 50) + '...',
-        categories: formData.tags,
-        hasImage: !!imageFile
-      });
       
       await toast.promise(adminApi.post(API_BASE, fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -167,7 +154,6 @@ export const ServicesCardsView: React.FC = () => {
         error: 'Failed to add service',
       });
       
-      console.log('Service added successfully');
       await fetchServices();
       setIsAdding(false);
       setFormData(BLANK_SERVICE);

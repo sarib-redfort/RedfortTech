@@ -47,7 +47,6 @@ export const ServicesPageView: React.FC = () => {
         // Check if it's a 404 (record doesn't exist) or other error
         if (err.response?.status === 404) {
           // Record doesn't exist yet – this is expected for first-time setup
-          console.log('Services Page: No existing record found (404)');
           setHasExistingRecord(false);
         } else {
           // Other error (network, server error, etc.) – log but don't crash
@@ -88,23 +87,16 @@ export const ServicesPageView: React.FC = () => {
       };
 
       // Log the payload to verify only title and description are sent
-      console.log('Services Page - Saving payload:', payload);
-      console.log('Services Page - Has existing record:', hasExistingRecord);
 
       // Try PATCH first (works for existing records)
       try {
-        console.log('Services Page - Attempting PATCH /admin/services/page');
         await adminApi.patch('/admin/services/page', payload);
-        console.log('Services Page - PATCH succeeded');
         toast.success('Services Page updated successfully!');
         setHasExistingRecord(true);
       } catch (patchErr: any) {
-        console.log('Services Page - PATCH failed:', patchErr.response?.status, patchErr.response?.data);
         // If PATCH fails with 404, the record doesn't exist yet, try POST
         if (patchErr.response?.status === 404) {
-          console.log('Services Page - PATCH returned 404, trying POST...');
           await adminApi.post('/admin/services/page', payload);
-          console.log('Services Page - POST succeeded');
           toast.success('Services Page created successfully!');
           setHasExistingRecord(true);
         } else {

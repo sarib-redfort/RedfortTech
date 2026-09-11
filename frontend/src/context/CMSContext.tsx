@@ -596,7 +596,6 @@ export const CMSProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     // Don't store base64 data URLs in localStorage - they're too large
     // Only persist actual URLs (http/https), not temporary base64 previews
     if (media.url.startsWith('data:')) {
-      console.log('Skipping localStorage save for base64 image (too large)');
       return;
     }
     

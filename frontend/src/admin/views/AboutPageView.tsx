@@ -52,7 +52,6 @@ export const AboutPageView: React.FC = () => {
         }
       } catch (err: any) {
         if (err.response?.status === 404) {
-          console.log('About Page: No existing record found (404)');
           setHasExistingRecord(false);
         } else {
           console.warn('About Page GET error (assuming no record exists):', err.response?.data || err.message);
@@ -95,27 +94,19 @@ export const AboutPageView: React.FC = () => {
         fd.append('image', imageFile);
       }
 
-      console.log('About Page - Saving with FormData');
-      console.log('About Page - Has existing record:', hasExistingRecord);
-
       // Try PATCH first (works for existing records)
       try {
-        console.log('About Page - Attempting PATCH /admin/about-page');
         await adminApi.patch('/admin/about-page', fd, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
-        console.log('About Page - PATCH succeeded');
         toast.success('About Page updated successfully!');
         setHasExistingRecord(true);
       } catch (patchErr: any) {
-        console.log('About Page - PATCH failed:', patchErr.response?.status, patchErr.response?.data);
         // If PATCH fails with 404, the record doesn't exist yet, try POST
         if (patchErr.response?.status === 404) {
-          console.log('About Page - PATCH returned 404, trying POST...');
           await adminApi.post('/admin/about-page', fd, {
             headers: { 'Content-Type': 'multipart/form-data' },
           });
-          console.log('About Page - POST succeeded');
           toast.success('About Page created successfully!');
           setHasExistingRecord(true);
         } else {

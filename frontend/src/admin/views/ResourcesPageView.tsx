@@ -51,7 +51,6 @@ export const ResourcesPageView: React.FC = () => {
       } catch (err: any) {
         // Check if it's a 404 (record doesn't exist) or other error
         if (err.response?.status === 404) {
-          console.log('Resources Page: No existing record found (404)');
           setHasExistingRecord(false);
         } else {
           console.warn('Resources Page GET error (assuming no record exists):', err.response?.data || err.message);
@@ -90,23 +89,16 @@ export const ResourcesPageView: React.FC = () => {
       };
 
       // Log the payload to verify only title and description are sent
-      console.log('Resources Page - Saving payload:', payload);
-      console.log('Resources Page - Has existing record:', hasExistingRecord);
 
       // Try PATCH first (works for existing records)
       try {
-        console.log('Resources Page - Attempting PATCH /admin/resources/page');
         await adminApi.patch('/admin/resources/page', payload);
-        console.log('Resources Page - PATCH succeeded');
         toast.success('Resources Page updated successfully!');
         setHasExistingRecord(true);
       } catch (patchErr: any) {
-        console.log('Resources Page - PATCH failed:', patchErr.response?.status, patchErr.response?.data);
         // If PATCH fails with 404, the record doesn't exist yet, try POST
         if (patchErr.response?.status === 404) {
-          console.log('Resources Page - PATCH returned 404, trying POST...');
           await adminApi.post('/admin/resources/page', payload);
-          console.log('Resources Page - POST succeeded');
           toast.success('Resources Page created successfully!');
           setHasExistingRecord(true);
         } else {

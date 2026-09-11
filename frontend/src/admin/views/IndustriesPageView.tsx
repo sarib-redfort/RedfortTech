@@ -46,7 +46,6 @@ export const IndustriesPageView: React.FC = () => {
       } catch (err: any) {
         // Check if it's a 404 (record doesn't exist) or other error
         if (err.response?.status === 404) {
-          console.log('Industries Page: No existing record found (404)');
           setHasExistingRecord(false);
         } else {
           console.warn('Industries Page GET error (assuming no record exists):', err.response?.data || err.message);
@@ -85,23 +84,16 @@ export const IndustriesPageView: React.FC = () => {
       };
 
       // Log the payload to verify only title and description are sent
-      console.log('Industries Page - Saving payload:', payload);
-      console.log('Industries Page - Has existing record:', hasExistingRecord);
 
       // Try PATCH first (works for existing records)
       try {
-        console.log('Industries Page - Attempting PATCH /admin/industries/page');
         await adminApi.patch('/admin/industries/page', payload);
-        console.log('Industries Page - PATCH succeeded');
         toast.success('Industries Page updated successfully!');
         setHasExistingRecord(true);
       } catch (patchErr: any) {
-        console.log('Industries Page - PATCH failed:', patchErr.response?.status, patchErr.response?.data);
         // If PATCH fails with 404, the record doesn't exist yet, try POST
         if (patchErr.response?.status === 404) {
-          console.log('Industries Page - PATCH returned 404, trying POST...');
           await adminApi.post('/admin/industries/page', payload);
-          console.log('Industries Page - POST succeeded');
           toast.success('Industries Page created successfully!');
           setHasExistingRecord(true);
         } else {
