@@ -1,0 +1,26 @@
+# Serving the built frontend (dist/) with nginx.
+#
+# Routing is client-side, so any unknown path must fall back to index.html.
+# Without try_files, a deep link such as /case-studies/<id> returns 404.
+
+server {
+  listen 80;
+  server_name redfort.tech www.redfort.tech;
+  root /var/www/redfort/dist;
+  index index.html;
+
+  # Hashed asset filenames change on every build, so they cache indefinitely.
+  location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+  }
+
+  # index.html must never be cached, or clients keep loading old asset URLs.
+  location = /index.html {
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+  }
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

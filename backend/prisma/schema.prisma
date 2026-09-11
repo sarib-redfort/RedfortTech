@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(CONTENT_EDITOR)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  CONTENT_EDITOR
+  VIEWER
+}
+
+model Homepage {
+  id                     String   @id @default(uuid()) @db.Uuid
+  heroHeading            String   @map("hero_heading")
+  heroDescription        String   @map("hero_description")
+  heroImage              String   @map("hero_image")
+  trustedHeading         String   @map("trusted_heading")
+  trustedDescription     String   @map("trusted_description")
+  aboutHeading           String   @map("about_heading")
+  aboutDescription       String   @map("about_description")
+  aboutImage             String   @map("about_image")
+  servicesHeading        String   @map("services_heading")
+  servicesDescription    String   @map("services_description")
+  whyChooseHeading       String   @map("why_choose_heading")
+  whyChooseDescription   String   @map("why_choose_description")
+  globalClients          Int      @map("global_clients")
+  activeCountries        Int      @map("active_countries")
+  engineersCount         Int      @map("engineers_count")
+  uptimeSla              Float    @map("uptime_sla")
+  engagementHeading      String   @map("engagement_heading")
+  engagementDescription  String   @map("engagement_description")
+  industriesHeading      String   @map("industries_heading")
+  industriesDescription  String   @map("industries_description")
+  caseStudiesHeading     String   @map("case_studies_heading")
+  caseStudiesDescription String   @map("case_studies_description")
+  testimonialsHeading    String   @map("testimonials_heading")
+  testimonialsDescription String   @map("testimonials_description")
+  blogsHeading           String   @map("blogs_heading")
+  blogsDescription       String   @map("blogs_description")
+  faqHeading             String   @map("faq_heading")
+  faqDescription         String   @map("faq_description")
+  contactHeading         String   @map("contact_heading")
+  contactDescription     String   @map("contact_description")
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@map("homepages")
+}
+
+model Contact {
+  id        String   @id @default(uuid()) @db.Uuid
+  fullName  String   @map("full_name")
+  email     String
+  phone     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contacts")
+}
+
+model Testimonial {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  designation  String
+  company      String
+  review       String
+  image        String
+  rating       Int
+  badgeText    String   @map("badge_text")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("testimonials")
+}
+
+model TrustedCompany {
+  id             String   @id @default(uuid()) @db.Uuid
+  companyName    String   @map("company_name")
+  industrySector String   @map("industry_sector")
+  isActive       Boolean  @default(true) @map("is_active")
+  displayOrder   Int      @default(0) @map("display_order")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("trusted_companies")
+  @@index([isActive, displayOrder])
+}
+
+model ServicesPage {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("services_pages")
+}
+
+model Service {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String
+  icon         String
+  image        String
+  categories   String[]
+  content      String   @db.Text
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("services")
+  @@index([isActive, displayOrder])
+}
+
+model IndustriesPage {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("industries_pages")
+}
+
+model Industry {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String
+  image        String
+  categories   String[]
+  content      String   @db.Text
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("industries")
+  @@index([isActive, displayOrder])
+}
+
+model ResourcesPage {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("resources_pages")
+}
+
+model Resource {
+  id                 String   @id @default(uuid()) @db.Uuid
+  resourceTitle      String   @map("resource_title")
+  categories         String[]
+  authorName         String   @map("author_name")
+  authorDesignation  String   @map("author_designation")
+  authorProfileImage String   @map("author_profile_image")
+  publishDate        DateTime @map("publish_date")
+  featuredCoverImage String   @map("featured_cover_image")
+  content            String   @db.Text
+  isActive           Boolean  @default(true) @map("is_active")
+  displayOrder       Int      @default(0) @map("display_order")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("resources")
+  @@index([isActive, publishDate])
+  @@index([isActive, displayOrder])
+}
+
+model FaqPage {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("faq_pages")
+}
+
+model Faq {
+  id           String   @id @default(uuid()) @db.Uuid
+  faqName      String   @map("faq_name")
+  question     String
+  answer       String   @db.Text
+  targetPage   String   @map("target_page")
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("faqs")
+  @@index([isActive, targetPage, displayOrder])
+}
+
+model CaseStudy {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String
+  image        String
+  role         String
+  content      String   @db.Text
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("case_studies")
+  @@index([isActive, displayOrder])
+}
+
+model AboutPage {
+  id                String   @id @default(uuid()) @db.Uuid
+  aboutHeading      String   @map("about_heading")
+  aboutDescription  String   @map("about_description")
+  missionHeading    String   @map("mission_heading")
+  missionDescription String  @map("mission_description")
+  image             String
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("about_pages")
+}
+
+model AboutCard {
+  id           String   @id @default(uuid()) @db.Uuid
+  heading      String
+  description  String
+  image        String
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("about_cards")
+  @@index([displayOrder])
+}
+
+model CaseStudiesPage {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("case_studies_pages")
+}
+
+model WhyChooseUsCard {
+  id           String   @id @default(uuid()) @db.Uuid
+  icon         String
+  title        String
+  description  String
+  isActive     Boolean  @default(true) @map("is_active")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("why_choose_us_cards")
+  @@index([isActive, displayOrder])
+}
+
+model EngagementModel {
+  id               String   @id @default(uuid()) @db.Uuid
+  title            String
+  badge            String
+  description      String
+  bestFor          String   @map("best_for")
+  deliverables     String[]
+  pricingStructure String   @map("pricing_structure")
+  keyBenefit       String   @map("key_benefit")
+  idealTeamSize    String   @map("ideal_team_size")
+  isActive         Boolean  @default(true) @map("is_active")
+  displayOrder     Int      @default(0) @map("display_order")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("engagement_models")
+  @@index([isActive, displayOrder])
+}
+
+model SiteSetting {
+  id             String   @id @default(uuid()) @db.Uuid
+  companyName    String   @map("company_name")
+  logo           String   @default("")
+  favicon        String   @default("")
+  email          String
+  phone          String
+  address        String
+  linkedinUrl    String   @default("") @map("linkedin_url")
+  twitterUrl     String   @default("") @map("twitter_url")
+  githubUrl      String   @default("") @map("github_url")
+  seoTitle       String   @default("") @map("seo_title")
+  seoDescription String   @default("") @map("seo_description")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  url          String
+  publicId     String?  @map("public_id")
+  resourceType String   @default("image") @map("resource_type")
+  format       String   @default("")
+  bytes        Int      @default(0)
+  width        Int      @default(0)
+  height       Int      @default(0)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("media_assets")
+  @@index([createdAt])
+}

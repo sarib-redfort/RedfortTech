@@ -1,0 +1,27 @@
+{
+  "name": "redforttech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RedFort.Tech marketing site and CMS — frontend and backend",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n api,web -c magenta,cyan -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run start:dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "npm run build --prefix backend",
+    "build:web": "npm run build --prefix frontend",
+    "start": "npm run start:prod --prefix backend",
+    "lint": "npm run lint --prefix frontend && npm run lint --prefix backend",
+    "db:generate": "npm exec --prefix backend -- prisma generate",
+    "db:migrate": "npm exec --prefix backend -- prisma migrate deploy",
+    "db:status": "npm exec --prefix backend -- prisma migrate status",
+    "db:seed": "npm run prisma:seed --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

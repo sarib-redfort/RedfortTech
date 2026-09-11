@@ -1,1 +1,0 @@
-export { ServicesCardsView as ServicesView } from './ServicesCardsView';

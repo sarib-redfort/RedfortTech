@@ -1,0 +1,492 @@
+@import "tailwindcss";
+
+/* Brand typefaces, self-hosted. Manrope = headings/CTAs, Inter = body/UI,
+   per the RedFort Technologies brand guide. */
+@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource-variable/inter/index.css";
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Colour is fixed by the brand guide to exactly three primaries — red, black,
+   white — plus greys where required. The grey ramp is warmed to match the
+   brand black (#13120D), which carries a slight olive cast, so neutrals sit
+   with the brand rather than against it.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Brand primaries — exact values from the brand guide */
+  --color-brand-red: #de181b;
+  --color-brand-black: #13120d;
+  --color-brand-white: #ffffff;
+
+  /* Red is used for action and emphasis only; these are for states, not decoration */
+  --color-red-hover: #c11416;
+  --color-red-quiet: #fdf2f2;
+
+  /* Warm neutral ramp derived from the brand black */
+  --color-paper: #f5f5f3;
+  --color-paper-deep: #ebeae6;
+  --color-line: #e2e1dd;
+  --color-line-strong: #cfcdc7;
+  --color-ink: #13120d;
+  --color-ink-muted: #67645e;
+  --color-ink-subtle: #8b8880;
+
+  /* On-black neutrals, for the two dark bookend sections */
+  --color-onblack-line: #2c2b26;
+  --color-onblack-muted: #a5a29a;
+
+  /* Typefaces */
+  --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* Type scale — fluid, rem-based so browser font-size preferences are honoured */
+  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.625rem, 1.35rem + 1.3vw, 2.375rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.5vw, 1.4375rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-h4: 1.0625rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--letter-spacing: -0.01em;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.5;
+
+  /* Spacing rhythm for section padding */
+  --spacing-section: 5.5rem;
+  --spacing-section-lg: 7.5rem;
+
+  /* Radii — deliberately small. The brand mark is masonry, not pills. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Containers */
+  --container-content: 68rem;
+  --container-wide: 82rem;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  /* Long-form copy reads better with pretty wrapping; applied here rather
+     than on * because it carries a cost. */
+  p, li, blockquote, dd {
+    text-wrap: pretty;
+  }
+
+  /* Contain long URLs and unbroken strings from CMS content */
+  p, li, td, dd, h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+  }
+
+  /* Visible keyboard focus everywhere. outline (not box-shadow) so it survives
+     forced-colors mode. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-red);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* On dark surfaces the red ring has poor contrast against black; use white. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand-white);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-red);
+    color: var(--color-brand-white);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Component primitives
+   Kept as real classes so pages share one implementation rather than
+   repeating long utility strings.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* --- Layout ------------------------------------------------------------ */
+  .rf-container {
+    width: 100%;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .rf-container { padding-inline: 2rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .rf-container { padding-inline: 2.5rem; }
+  }
+
+  .rf-section {
+    padding-block: var(--spacing-section);
+  }
+
+  @media (min-width: 1024px) {
+    .rf-section { padding-block: var(--spacing-section-lg); }
+  }
+
+  /* Readable measure for body copy */
+  .rf-measure { max-width: 62ch; }
+  .rf-measure-narrow { max-width: 48ch; }
+
+  /* --- Section heading -------------------------------------------------- */
+  /* The red rule marks where a section begins. It appears once per section,
+     replacing the all-caps eyebrow label. */
+  .rf-section-head {
+    border-left: 3px solid var(--color-brand-red);
+    padding-left: 1.25rem;
+  }
+
+  /* --- Buttons ---------------------------------------------------------- */
+  .rf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease-out-soft),
+      border-color 180ms var(--ease-out-soft),
+      color 180ms var(--ease-out-soft);
+  }
+
+  .rf-btn:disabled,
+  .rf-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .rf-btn-primary {
+    background-color: var(--color-brand-red);
+    color: var(--color-brand-white);
+  }
+
+  .rf-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-red-hover);
+  }
+
+  .rf-btn-secondary {
+    background-color: transparent;
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+
+  .rf-btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background-color: var(--color-brand-white);
+  }
+
+  /* Secondary button on the dark bookend sections */
+  .rf-btn-onblack {
+    background-color: transparent;
+    border-color: var(--color-onblack-line);
+    color: var(--color-brand-white);
+  }
+
+  .rf-btn-onblack:hover:not(:disabled) {
+    border-color: var(--color-brand-white);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  /* --- Text link -------------------------------------------------------- */
+  .rf-link {
+    display: inline-flex;
+    align-items: center;
+    /* Keeps standalone links above the 24px minimum target size. */
+    min-height: 1.75rem;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft);
+  }
+
+  .rf-link:hover {
+    color: var(--color-brand-red);
+    text-decoration-color: var(--color-brand-red);
+  }
+
+  /* --- Surfaces --------------------------------------------------------- */
+  /* A module is a block in the wall: hairline border, small radius, no shadow. */
+  .rf-module {
+    background-color: var(--color-brand-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .rf-module-interactive {
+    transition:
+      border-color 180ms var(--ease-out-soft),
+      background-color 180ms var(--ease-out-soft);
+  }
+
+  .rf-module-interactive:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  /* --- Form controls ---------------------------------------------------- */
+  .rf-label {
+    display: block;
+    font-size: var(--text-micro);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 0.375rem;
+  }
+
+  .rf-input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    background-color: var(--color-brand-white);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    color: var(--color-ink);
+    transition: border-color 180ms var(--ease-out-soft);
+  }
+
+  .rf-input::placeholder { color: var(--color-ink-subtle); }
+
+  .rf-input:hover { border-color: var(--color-ink-subtle); }
+
+  .rf-input:focus {
+    border-color: var(--color-ink);
+    outline: 2px solid var(--color-brand-red);
+    outline-offset: 1px;
+  }
+
+  /* Error state pairs colour with a border weight change and a message, so
+     colour is never the only signal. */
+  .rf-input-error,
+  .rf-input[aria-invalid="true"] {
+    border-color: var(--color-brand-red);
+    border-width: 2px;
+  }
+
+  .rf-field-error {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+    font-size: var(--text-micro);
+    font-weight: 500;
+    color: var(--color-red-hover);
+  }
+
+  /* --- Prose (rich text from the CMS) ----------------------------------- */
+  /* CMS fields hold HTML from the editor, so descendants are styled here
+     rather than requiring classes the editor cannot add. */
+  .rf-prose {
+    color: var(--color-ink-muted);
+    font-size: var(--text-body);
+    line-height: 1.7;
+  }
+
+  .rf-prose > * + * { margin-top: 1rem; }
+
+  .rf-prose h1, .rf-prose h2, .rf-prose h3, .rf-prose h4 {
+    color: var(--color-ink);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .rf-prose h2 { font-size: var(--text-h3); font-weight: 700; }
+  .rf-prose h3 { font-size: var(--text-h4); font-weight: 700; }
+
+  .rf-prose strong { color: var(--color-ink); font-weight: 600; }
+
+  .rf-prose a {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-brand-red);
+    text-underline-offset: 0.2em;
+  }
+
+  .rf-prose a:hover { color: var(--color-brand-red); }
+
+  .rf-prose ul, .rf-prose ol { padding-left: 1.25rem; }
+  .rf-prose ul { list-style: disc; }
+  .rf-prose ol { list-style: decimal; }
+  .rf-prose li + li { margin-top: 0.375rem; }
+
+  .rf-prose img {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+  }
+
+  .rf-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+
+  .rf-prose th, .rf-prose td {
+    border: 1px solid var(--color-line);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+
+  .rf-prose th { background-color: var(--color-paper); color: var(--color-ink); font-weight: 600; }
+
+  /* Prose on the dark sections */
+  .rf-prose-invert { color: var(--color-onblack-muted); }
+  .rf-prose-invert h1, .rf-prose-invert h2,
+  .rf-prose-invert h3, .rf-prose-invert h4,
+  .rf-prose-invert strong { color: var(--color-brand-white); }
+  .rf-prose-invert a { color: var(--color-brand-white); }
+
+  /* Wide CMS content (tables, code) must scroll in its own box rather than
+     forcing the page sideways. */
+  .rf-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+@layer utilities {
+  .rf-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+  }
+
+  .rf-skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-brand-black);
+    color: var(--color-brand-white);
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lenis smooth scroll (library-required classes)
+   --------------------------------------------------------------------------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* ---------------------------------------------------------------------------
+   Scrollbar — light surface to match the page
+   --------------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-paper-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-subtle); }
+
+/* ---------------------------------------------------------------------------
+   Motion
+   One orchestrated entrance on the hero; everything else responds to input.
+   --------------------------------------------------------------------------- */
+@keyframes rf-rise {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.rf-rise {
+  animation: rf-rise 600ms var(--ease-out-soft) both;
+}
+
+.rf-rise-2 { animation-delay: 80ms; }
+.rf-rise-3 { animation-delay: 160ms; }
+.rf-rise-4 { animation-delay: 240ms; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  /* Named animations are replaced with a still end-state rather than being
+     given a near-zero duration, which can read as a flicker. */
+  .rf-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+  }
+}
