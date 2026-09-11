@@ -69,7 +69,9 @@ async function bootstrap() {
   }
 
   const port = process.env.PORT ?? 5000;
-  await app.listen(port);
+  // Bound to every interface so the platform's router can reach the process;
+  // a host that listens on localhost only is unreachable inside a container.
+  await app.listen(port, '0.0.0.0');
 
   const logger = new Logger('Bootstrap');
   logger.log(`Application running on: http://localhost:${port}/api/v1`);

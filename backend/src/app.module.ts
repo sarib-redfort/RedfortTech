@@ -19,6 +19,7 @@ import { WhyChooseUsModule } from './why-choose-us/why-choose-us.module.js';
 import { EngagementModelsModule } from './engagement-models/engagement-models.module.js';
 import { SettingsModule } from './settings/settings.module.js';
 import { MediaModule } from './media/media.module.js';
+import { HealthController } from './health/health.controller.js';
 
 /**
  * Root application module.
@@ -49,5 +50,6 @@ import { MediaModule } from './media/media.module.js';
     MediaModule,
     DashboardModule,
   ],
+  controllers: [HealthController],
 })
 export class AppModule {}
