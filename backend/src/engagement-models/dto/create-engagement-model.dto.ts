@@ -21,7 +21,9 @@ export class CreateEngagementModelDto {
   @IsNotEmpty()
   badge: string;
 
-  @ApiProperty({ example: 'End-to-end delivery against an agreed specification.' })
+  @ApiProperty({
+    example: 'End-to-end delivery against an agreed specification.',
+  })
   @IsString()
   @IsNotEmpty()
   description: string;
@@ -31,7 +33,10 @@ export class CreateEngagementModelDto {
   @IsNotEmpty()
   bestFor: string;
 
-  @ApiProperty({ example: ['Production Deploy', 'SLA Warranty'], type: [String] })
+  @ApiProperty({
+    example: ['Production Deploy', 'SLA Warranty'],
+    type: [String],
+  })
   @IsArray()
   @IsString({ each: true })
   deliverables: string[];

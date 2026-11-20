@@ -19,7 +19,9 @@ export class EngagementModelsService {
   }
 
   async findOneCard(id: string) {
-    const card = await this.prisma.engagementModel.findUnique({ where: { id } });
+    const card = await this.prisma.engagementModel.findUnique({
+      where: { id },
+    });
     if (!card) {
       throw new NotFoundException(`Engagement model with ID ${id} not found`);
     }

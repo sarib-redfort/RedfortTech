@@ -31,7 +31,10 @@ export class CreateUserDto {
   @MinLength(8, { message: 'Password must be at least 8 characters long.' })
   password: string;
 
-  @ApiPropertyOptional({ enum: UserRoleDto, default: UserRoleDto.CONTENT_EDITOR })
+  @ApiPropertyOptional({
+    enum: UserRoleDto,
+    default: UserRoleDto.CONTENT_EDITOR,
+  })
   @IsOptional()
   @IsEnum(UserRoleDto)
   role?: UserRoleDto;

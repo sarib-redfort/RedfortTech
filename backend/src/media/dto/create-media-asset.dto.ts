@@ -11,7 +11,9 @@ export class CreateMediaAssetDto {
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ example: 'https://res.cloudinary.com/demo/image/upload/v1/sample.jpg' })
+  @ApiProperty({
+    example: 'https://res.cloudinary.com/demo/image/upload/v1/sample.jpg',
+  })
   @IsUrl()
   @IsNotEmpty()
   url: string;

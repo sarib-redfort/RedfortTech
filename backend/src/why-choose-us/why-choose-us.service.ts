@@ -19,7 +19,9 @@ export class WhyChooseUsService {
   }
 
   async findOneCard(id: string) {
-    const card = await this.prisma.whyChooseUsCard.findUnique({ where: { id } });
+    const card = await this.prisma.whyChooseUsCard.findUnique({
+      where: { id },
+    });
     if (!card) {
       throw new NotFoundException(`Why Choose Us card with ID ${id} not found`);
     }

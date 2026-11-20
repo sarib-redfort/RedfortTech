@@ -26,7 +26,10 @@ export class MediaService {
       throw new BadRequestException('A file is required.');
     }
 
-    const upload = await this.cloudinaryService.uploadFile(file, 'media-library');
+    const upload = await this.cloudinaryService.uploadFile(
+      file,
+      'media-library',
+    );
 
     return this.prisma.mediaAsset.create({
       data: {

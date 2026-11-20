@@ -22,7 +22,10 @@ export class UpdateUserDto {
   @IsEmail()
   email?: string;
 
-  @ApiPropertyOptional({ minLength: 8, description: 'Omit to keep the current password.' })
+  @ApiPropertyOptional({
+    minLength: 8,
+    description: 'Omit to keep the current password.',
+  })
   @IsOptional()
   @IsString()
   @MinLength(8, { message: 'Password must be at least 8 characters long.' })
