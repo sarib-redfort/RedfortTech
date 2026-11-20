@@ -1,7 +1,10 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 
 interface RouterContextType {
+  /** Pathname only, e.g. `/shop/page/2/`. */
   currentPath: string;
+  /** Query string including the leading `?`, or `''`. */
+  search: string;
   navigate: (path: string, options?: { replace?: boolean; scrollToTop?: boolean }) => void;
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
@@ -11,46 +14,50 @@ interface RouterContextType {
 
 const RouterContext = createContext<RouterContextType | undefined>(undefined);
 
-export const RouterProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return window.location.pathname || '/';
-    }
-    return '/';
-  });
+const readLocation = () =>
+  typeof window === 'undefined'
+    ? { path: '/', search: '' }
+    : { path: window.location.pathname || '/', search: window.location.search || '' };
 
+export const RouterProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [location, setLocation] = useState(readLocation);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
-    };
-
+    const handlePopState = () => setLocation(readLocation());
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = (path: string, options?: { replace?: boolean; scrollToTop?: boolean }) => {
-    if (typeof window === 'undefined') return;
+  const navigate = useCallback(
+    (path: string, options?: { replace?: boolean; scrollToTop?: boolean }) => {
+      if (typeof window === 'undefined') return;
 
-    if (options?.replace) {
-      window.history.replaceState({}, '', path);
-    } else {
-      window.history.pushState({}, '', path);
-    }
+      if (options?.replace) {
+        window.history.replaceState({}, '', path);
+      } else {
+        window.history.pushState({}, '', path);
+      }
 
-    setCurrentPath(path);
+      // `path` may carry a query string and/or hash; split it the way the browser does.
+      setLocation(readLocation());
 
-    if (options?.scrollToTop !== false) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+      const hash = window.location.hash;
+      if (hash) {
+        requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+      } else if (options?.scrollToTop !== false) {
+        window.scrollTo({ top: 0 });
+      }
+    },
+    []
+  );
 
   return (
     <RouterContext.Provider
       value={{
-        currentPath,
+        currentPath: location.path,
+        search: location.search,
         navigate,
         isSearchOpen,
         setIsSearchOpen,

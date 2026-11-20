@@ -490,3 +490,232 @@ html.lenis, html.lenis body { height: auto; }
     transition-duration: 1ms !important;
   }
 }
+
+/* ===========================================================================
+   Public site (redforttech.com rebuild) — tokens and primitives.
+   Palette and type taken from the source theme: Montserrat headings,
+   Archivo Narrow hero titles, Source Sans 3 body; red/black/white per the brand guide.
+   Prefixed `site-` so they never collide with the admin's `rf-` primitives.
+   =========================================================================== */
+@theme {
+  /* Brand guide: red #DE181B, black #13120D, white, warm greys. */
+  --color-site-red: #de181b;
+  --color-site-red-deep: #b01316;
+  --color-site-red-soft: #fdf2f2;
+  --color-site-navy: #13120d;
+  --color-site-ink: #13120d;
+  --color-site-text: #3f3d38;
+  --color-site-muted: #67645e;
+  --color-site-header: #13120d;
+  --color-site-band: #1c1b17;
+  --color-site-slate: #24231e;
+  --color-site-gray: #f5f5f3;
+  --color-site-line: #e2e1dd;
+
+  --font-mont: "Montserrat", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
+  --font-source: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+}
+
+@layer components {
+  .site {
+    font-family: var(--font-source);
+    color: var(--color-site-text);
+    background: #fff;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .site :focus-visible { outline-color: var(--color-site-red); }
+  .site h1, .site h2, .site h3, .site h4 {
+    font-family: var(--font-mont);
+    color: var(--color-site-ink);
+  }
+
+  .site-container {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) { .site-container { padding-inline: 1.5rem; } }
+
+  .site-h2 {
+    font-family: var(--font-mont);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem);
+    color: var(--color-site-ink);
+  }
+  .site-eyebrow {
+    font-family: var(--font-mont);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-site-muted);
+  }
+  .site-rule {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    background: var(--color-site-red);
+  }
+
+  .site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.5rem;
+    font-family: var(--font-mont);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 2px solid var(--color-site-ink);
+    color: var(--color-site-ink);
+    background: transparent;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    cursor: pointer;
+  }
+  .site-btn:hover { background: var(--color-site-ink); color: #fff; }
+  .site-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .site-btn-solid { background: var(--color-site-ink); color: #fff; }
+  .site-btn-solid:hover { background: #000; border-color: #000; }
+  .site-btn-red { background: var(--color-site-red); border-color: var(--color-site-red); color: #fff; }
+  .site-btn-red:hover { background: var(--color-site-red-deep); border-color: var(--color-site-red-deep); color: #fff; }
+  .site-btn-light { border-color: #fff; color: #fff; }
+  .site-btn-light:hover { background: #fff; color: var(--color-site-ink); }
+
+  .site-input {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-site-line);
+    background: #fff;
+    color: var(--color-site-ink);
+    font-size: 1rem;
+    transition: border-color 0.15s;
+  }
+  .site-input:hover { border-color: #b9bcc5; }
+  .site-input:focus { outline: none; border-color: var(--color-site-ink); box-shadow: 0 0 0 1px var(--color-site-ink); }
+  .site-input[aria-invalid="true"] { border-color: var(--color-site-red); }
+  .site-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-family: var(--font-mont);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-site-ink);
+  }
+
+  /* Long-form article copy from WordPress. */
+  .site-prose { color: var(--color-site-text); font-size: 1.0625rem; line-height: 1.75; }
+  .site-prose > * + * { margin-top: 1.1em; }
+  .site-prose h2, .site-prose h3, .site-prose h4, .site-prose h5, .site-prose h6 {
+    font-family: var(--font-mont);
+    font-weight: 700;
+    color: var(--color-site-ink);
+    line-height: 1.3;
+    margin-top: 1.8em;
+  }
+  .site-prose h2 { font-size: 1.5rem; }
+  .site-prose h3 { font-size: 1.25rem; }
+  .site-prose h4, .site-prose h5, .site-prose h6 { font-size: 1.0625rem; }
+  .site-prose strong, .site-prose b { color: var(--color-site-ink); font-weight: 700; }
+  .site-prose a { color: #b01316; text-decoration: underline; text-underline-offset: 2px; }
+  .site-prose a:hover { color: var(--color-site-red); }
+  .site-prose ul { list-style: disc; padding-left: 1.4em; }
+  .site-prose ol { list-style: decimal; padding-left: 1.4em; }
+  .site-prose li + li { margin-top: 0.35em; }
+  .site-prose img { margin-inline: auto; }
+  .site-prose blockquote { border-left: 3px solid var(--color-site-red); padding-left: 1rem; font-style: italic; }
+  .site-prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; display: block; overflow-x: auto; }
+  .site-prose th, .site-prose td { border: 1px solid var(--color-site-line); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  .site-prose th { background: var(--color-site-gray); color: var(--color-site-ink); }
+  .site-prose hr { border-color: var(--color-site-line); }
+
+  @keyframes site-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes site-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .site-marquee { animation: site-marquee 40s linear infinite; }
+  .site-marquee:hover { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-marquee { animation: none; }
+  }
+}
+
+/* ===========================================================================
+   Public site motion. Elements get [data-reveal] from SiteApp's observer and
+   animate once when they enter the viewport. Everything is disabled for
+   prefers-reduced-motion, and content is never hidden without JS running.
+   =========================================================================== */
+@layer components {
+  .site [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .site [data-reveal="left"] { transform: translate3d(-36px, 0, 0); }
+  .site [data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+  .site [data-reveal="zoom"] { transform: scale(0.94); }
+  .site [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* Gold divider lines draw themselves in. */
+  .site .site-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+  }
+  .site [data-divider].is-revealed .site-draw { stroke-dashoffset: 0; }
+
+  /* Hero entrance on page load. */
+  @keyframes site-hero-in {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  .site .site-hero-in { animation: site-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* The source gold line-art PNGs, shown as neutral grey line art to fit the red/black/white theme. */
+  .site .site-redtone { filter: grayscale(1) contrast(1.4); opacity: 0.35; }
+
+  /* Slow drift for abstract shapes. */
+  @keyframes site-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(-12px, 14px, 0) rotate(8deg); }
+  }
+  .site .site-float { animation: site-float 14s ease-in-out infinite; }
+
+  /* Images fade in once decoded instead of popping in. */
+  .site img.site-img-pending { opacity: 0; }
+  .site img.site-img-ready { opacity: 1; transition: opacity 0.5s ease; }
+
+  /* Solutions mega-menu entrance. */
+  @keyframes site-menu-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  .site .site-menu-in { animation: site-menu-in 0.18s ease-out both; }
+
+  /* Header shrinks slightly once the page scrolls. */
+  .site-header-bar { transition: height 0.25s ease, box-shadow 0.25s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .site .site-draw { stroke-dashoffset: 0 !important; transition: none !important; }
+    .site .site-hero-in, .site .site-float, .site .site-menu-in { animation: none !important; }
+    .site img.site-img-pending { opacity: 1; }
+  }
+}

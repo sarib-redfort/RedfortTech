@@ -24,9 +24,6 @@ export default defineConfig(({ command, mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
-        // The pages were authored against Next.js; these shims keep those imports working.
-        'next/link': path.resolve(__dirname, 'src/components/NextLink.tsx'),
-        'next/navigation': path.resolve(__dirname, 'src/components/NextNavigation.ts'),
       },
     },
     server: {
@@ -45,7 +42,6 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
-            animation: ['gsap', 'motion', 'lenis'],
             editor: ['@tiptap/react', '@tiptap/starter-kit'],
             table: ['@tanstack/react-table'],
           },

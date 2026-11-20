@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /request-quote/
+Disallow: /wishlist/
+Disallow: /*?s=
+
+Sitemap: https://redforttech.com/sitemap.xml
