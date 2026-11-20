@@ -1,0 +1,24 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags: [shell]
+  script:
+    - echo "Deploying ${CI_PROJECT_NAME} to 20i hosting..."
+    - lftp -e "
+        set ftp:ssl-allow yes;
+        set ssl:verify-certificate no;
+        mirror --reverse --delete --verbose
+          --exclude .git/
+          --exclude .gitlab-ci.yml
+          --exclude README.md
+          ./ ${DEPLOY_PATH};
+        quit"
+        -u ${DEPLOY_USER},${DEPLOY_PASSWORD}
+        ${DEPLOY_HOST}
+    - echo "Deploy complete"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  environment:
+    name: production
