@@ -35,6 +35,7 @@ export const COMPANY = {
   linkedin: 'https://www.linkedin.com/company/redfort-tech/',
   storeUrl: 'https://redforttech.store/',
   usUrl: 'https://redforttech.us/',
+  servicesUrl: 'https://redfortservices.com/',
   capabilityStatement: '2024/11/RedFort-Cap-Statement-Org.pdf',
   certificate: '2024/11/ISO-AND-CMMI-LEVEL-1-CERTIFIED-1-1.pdf',
   logoLight: 'thegem/logos/logo_b6cc9fdabe5b94f1683b73229eea6b1a_1x.png',

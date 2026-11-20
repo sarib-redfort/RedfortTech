@@ -19,7 +19,7 @@ export const HOME = {
       text: 'Enhancing Gov-Private Workforce Efficiency with Redforttech Reliable Staff Augmentation.',
       // Source image was hotlinked from a competitor's server; replaced with RedFort's own.
       image: '2020/04/google-tech-workers-0108201-1.webp',
-      href: '/enhancing-federal-workforce-efficiency-with-redforttech/',
+      href: COMPANY.servicesUrl,
       cta: 'Read More',
     },
     {
