@@ -12,11 +12,14 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ItInfraPage } from './pages/ItInfraPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { Preloader } from './Preloader';
+import { PageTransition } from './PageTransition';
 import { RequestQuotePage, WishlistPage } from './pages/QuotePages';
 import { SearchPage } from './pages/SearchPage';
 import { ServicePage } from './pages/ServicePage';
 import { startTrackers, trackPageview } from './trackers';
-import { useReveal } from './useReveal';
+import { usePageMotion, useSmoothScroll } from './motion';
+import { BackToTop, MicroInteractions, ScrollProgress } from './interactions';
 
 /** Old WooCommerce / WordPress URLs that now live elsewhere. */
 const REDIRECTS: Record<string, string> = {
@@ -101,7 +104,10 @@ export const SiteApp: React.FC = () => {
   }, [navigate]);
 
   useEffect(() => startTrackers(), []);
-  useReveal([]);
+  useSmoothScroll();
+  // Home and search share '/', so the search flag is part of the key.
+  const routeKey = normalizePath(currentPath) + (new URLSearchParams(search).has('s') ? '?s' : '');
+  usePageMotion(routeKey);
   useEffect(() => {
     // Let the page set its title first.
     const t = window.setTimeout(() => trackPageview(currentPath + search), 0);
@@ -117,10 +123,15 @@ export const SiteApp: React.FC = () => {
           e.preventDefault();
           document.getElementById('main')?.focus();
         }}
-        className="sr-only z-[100] bg-white px-4 py-3 font-mont text-sm font-bold text-site-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[100] rounded-md bg-white px-4 py-3 font-display text-sm font-bold text-site-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to main content
       </a>
+      <Preloader />
+      <PageTransition routeKey={routeKey} />
+      <ScrollProgress routeKey={routeKey} />
+      <MicroInteractions />
+      <BackToTop routeKey={routeKey} />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Routes />

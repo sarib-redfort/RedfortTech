@@ -5,7 +5,7 @@ import { media } from '../config';
 import { CATEGORIES, Product, ProductCategory, useProducts } from '../data';
 import { quote, useQuote } from '../lists';
 import { useSeo } from '../seo';
-import { BG, Breadcrumbs, Divider, PageHero, Pagination, ProductCard, ProductGridSkeleton, ProductImage, WishButton } from '../ui';
+import { Arrow, Breadcrumbs, Edge, PageHeader, PageHero, Pagination, ProductCard, ProductGridSkeleton, ProductImage, RevealImage, SectionHeader, WishButton } from '../ui';
 import { NotFoundPage } from './NotFoundPage';
 
 // ── Sorting ────────────────────────────────────────────────────────────────
@@ -24,6 +24,12 @@ const matches = (p: Product, q: string) => {
   const hay = `${p.sku} ${p.name} ${p.category?.name ?? ''}`.toLowerCase();
   return terms.every((t) => hay.includes(t));
 };
+
+/** Pill used for category and filter chips. */
+export const chipCls = (active: boolean) =>
+  `inline-flex min-h-10 items-center gap-2 whitespace-nowrap border px-4 text-sm font-semibold transition-colors ${
+    active ? 'border-site-black bg-site-black text-white' : 'border-s-line-strong text-s-strong hover:border-s-strong'
+  }`;
 
 // ── Shared listing ─────────────────────────────────────────────────────────
 interface ListingProps {
@@ -73,13 +79,13 @@ export const ProductListing: React.FC<ListingProps> = ({ category, page, perPage
   return (
     <div>
       {showToolbar && (
-        <div className="mb-8 flex flex-col gap-4 border-b border-site-line pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <p className="text-site-muted" aria-live="polite">
+        <div className="mb-10 flex flex-col gap-4 border-y border-s-line py-4 lg:flex-row lg:items-center lg:justify-between">
+          <p className="text-s-muted" aria-live="polite">
             {filtered.length ? `Showing ${from.toLocaleString()}–${to.toLocaleString()} of ${filtered.length.toLocaleString()} results` : 'No products found'}
             {q && (
               <>
                 {' '}
-                for “<span className="font-semibold text-site-ink">{q}</span>”
+                for “<span className="font-semibold text-s-strong">{q}</span>”
               </>
             )}
           </p>
@@ -90,7 +96,7 @@ export const ProductListing: React.FC<ListingProps> = ({ category, page, perPage
                 e.preventDefault();
                 navigate(basePath + qs({ q: draft.trim() }), { scrollToTop: false });
               }}
-              className="flex"
+              className="flex gap-2"
             >
               <label htmlFor="catalog-q" className="sr-only">
                 Search {category ? category.name : 'products'}
@@ -103,7 +109,7 @@ export const ProductListing: React.FC<ListingProps> = ({ category, page, perPage
                 placeholder="SKU or product name"
                 className="site-input !min-h-11 sm:w-64"
               />
-              <button type="submit" className="flex min-h-11 w-11 items-center justify-center bg-site-ink text-white hover:bg-black" aria-label="Search">
+              <button type="submit" className="site-btn site-btn-dark !min-h-11 !px-3.5" aria-label="Search">
                 <Search className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
@@ -130,7 +136,7 @@ export const ProductListing: React.FC<ListingProps> = ({ category, page, perPage
       )}
 
       {slice.length ? (
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {slice.map((p) => (
             <li key={p.slug}>
               <ProductCard product={p} />
@@ -138,14 +144,14 @@ export const ProductListing: React.FC<ListingProps> = ({ category, page, perPage
           ))}
         </ul>
       ) : (
-        <div className="border border-dashed border-site-line px-6 py-16 text-center">
-          <p className="font-mont text-lg font-bold text-site-ink">No products match “{q}”.</p>
-          <p className="mt-2 text-site-muted">Check the SKU, try fewer words, or ask us for it directly.</p>
+        <div className="border border-dashed border-s-line-strong px-6 py-16 text-center">
+          <p className="font-display text-lg font-bold text-s-strong">No products match “{q}”.</p>
+          <p className="mt-2 text-s-muted">Check the SKU, try fewer words, or ask us for it directly.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href={basePath} className="site-btn">
+            <a href={basePath} className="site-btn site-btn-outline">
               Clear search
             </a>
-            <a href="/contact/" className="site-btn site-btn-solid">
+            <a href="/contact/" className="site-btn site-btn-dark">
               Ask our team
             </a>
           </div>
@@ -161,27 +167,15 @@ const CategoryNav: React.FC<{ active: string | null }> = ({ active }) => (
   <nav aria-label="Product categories" className="-mx-1 mb-8 overflow-x-auto lg:overflow-visible">
     <ul className="flex gap-2 px-1 pb-1 lg:flex-wrap">
       <li>
-        <a
-          href="/shop/"
-          aria-current={active === null ? 'page' : undefined}
-          className={`inline-flex min-h-10 items-center whitespace-nowrap border px-4 font-mont text-xs font-semibold uppercase tracking-wider ${
-            active === null ? 'border-site-ink bg-site-ink text-white' : 'border-site-line text-site-ink hover:border-site-ink'
-          }`}
-        >
+        <a href="/shop/" aria-current={active === null ? 'page' : undefined} className={chipCls(active === null)}>
           All products
         </a>
       </li>
       {CATEGORIES.map((c) => (
         <li key={c.slug}>
-          <a
-            href={`/product-category/${c.slug}/`}
-            aria-current={active === c.slug ? 'page' : undefined}
-            className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap border px-4 font-mont text-xs font-semibold uppercase tracking-wider ${
-              active === c.slug ? 'border-site-ink bg-site-ink text-white' : 'border-site-line text-site-ink hover:border-site-ink'
-            }`}
-          >
+          <a href={`/product-category/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined} className={chipCls(active === c.slug)}>
             {c.name}
-            <span className={active === c.slug ? 'text-white/70' : 'text-site-muted'}>{c.count}</span>
+            <span className={`text-xs ${active === c.slug ? 'text-white/70' : 'text-s-muted'}`}>{c.count}</span>
           </a>
         </li>
       ))}
@@ -205,19 +199,13 @@ export const ShopPage: React.FC<{ categorySlug: string | null; page: number }> =
   const base = category ? `/product-category/${category.slug}/` : '/shop/';
   return (
     <>
-      <div className="bg-site-header py-12 text-white md:py-16">
-        <div className="site-container">
-          <Breadcrumbs
-            items={category ? [{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop/' }, { label: category.name }] : [{ label: 'Home', href: '/' }, { label: 'Shop' }]}
-          />
-          <h1 className="mt-4 font-mont text-4xl font-bold uppercase tracking-wide !text-white md:text-5xl">{category ? category.name : 'Shop'}</h1>
-          <p className="mt-3 max-w-2xl text-white/80">
-            Prices are provided on request. Add products to your quote and our team will reply with pricing and availability.
-          </p>
-        </div>
-      </div>
-      <Divider from={BG.dark} to={BG.white} variant="angle" />
-      <section className="py-12 md:py-16">
+      <PageHeader
+        crumbs={category ? [{ label: 'Home', href: '/' }, { label: 'Shop', href: '/shop/' }, { label: category.name }] : [{ label: 'Home', href: '/' }, { label: 'Shop' }]}
+        title={category ? category.name : 'Shop'}
+        intro="Prices are provided on request. Add products to your quote and our team will reply with pricing and availability."
+      />
+      <section className="site-light relative py-16 md:py-20">
+        <Edge color="white" />
         <div className="site-container">
           <CategoryNav active={category?.slug ?? null} />
           <ProductListing category={category} page={page} perPage={12} basePath={base} />
@@ -237,36 +225,39 @@ export const OurProductsPage: React.FC<{ page: number }> = ({ page }) => {
   return (
     <>
       <PageHero
-        variant="split"
         slides={['2020/04/107032274-1647540069295-gettyimages-1084167640-2018_10_13-n1_office_0312.webp']}
         lines={['Our', 'Products']}
-        overlay={0.65}
         eyebrow="1,990 products · 6 categories"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Our Products' }]}
         actions={
-          <a href="/shop/" className="site-btn site-btn-red">
-            Shop all products
-          </a>
+          <>
+            <a href="/shop/" className="site-btn site-btn-primary">
+              Shop all products <Arrow />
+            </a>
+            <a href="/request-quote/" className="site-btn site-btn-outline">
+              Request a quote
+            </a>
+          </>
         }
-        waveTo={BG.white}
       />
 
-      <section className="py-16 md:py-20" aria-labelledby="featured-categories">
+      <section className="site-light relative py-24 lg:py-32" aria-labelledby="featured-categories">
+        <Edge color="white" />
         <div className="site-container">
-          <h2 id="featured-categories" className="site-h2 text-center">
-            Featured Categories
-          </h2>
-          <span className="site-rule mx-auto mt-5" aria-hidden="true" />
-          <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">
+          <SectionHeader eyebrow="Catalog" title="Featured Categories" id="featured-categories" />
+          <ul data-stagger="" className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:gap-x-8">
             {CATEGORIES.map((c) => (
-              <li key={c.slug} className="group relative overflow-hidden border border-site-line bg-white">
-                <img src={media(c.image)} alt="" loading="lazy" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-x-3 bottom-3 bg-white/95 px-3 py-3 text-center shadow sm:inset-x-6 sm:bottom-6">
-                  <h3 className="font-mont text-xs font-bold uppercase tracking-[0.1em] text-site-ink sm:text-sm">
-                    <a href={`/product-category/${c.slug}/`} className="after:absolute after:inset-0 after:content-['']">
+              <li key={c.slug} className="group relative">
+                <div className="site-media site-media-zoom aspect-[4/3] border border-s-line !bg-white">
+                  <img src={media(c.image)} alt="" loading="lazy" />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-base font-bold text-s-strong sm:text-xl">
+                    <a href={`/product-category/${c.slug}/`} className="after:absolute after:inset-0 after:content-[''] group-hover:text-site-red">
                       {c.name}
                     </a>
                   </h3>
-                  <p className="text-sm text-site-muted">{c.count} items</p>
+                  <p className="shrink-0 text-sm text-s-muted">{c.count} items</p>
                 </div>
               </li>
             ))}
@@ -274,41 +265,45 @@ export const OurProductsPage: React.FC<{ page: number }> = ({ page }) => {
         </div>
       </section>
 
-      <Divider from={BG.white} to={BG.gray} variant="wave" flip />
-      <section className="bg-site-gray py-16 md:py-20" aria-labelledby="all-products">
+      <section className="site-paper relative py-24 lg:py-32" aria-labelledby="all-products">
+        <Edge color="paper" flip />
         <div className="site-container">
-          <p className="site-eyebrow text-center">Product review of our store</p>
-          <h2 id="all-products" className="site-h2 mt-3 text-center">
-            All Products
-          </h2>
-          <span className="site-rule mx-auto mb-12 mt-5" aria-hidden="true" />
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <SectionHeader eyebrow="Product review of our store" title="All Products" id="all-products" />
+            <a href="/shop/" className="site-btn site-btn-dark">
+              Shop all products <Arrow />
+            </a>
+          </div>
           <ProductListing category={null} page={page} perPage={8} basePath="/our-products/" />
         </div>
       </section>
 
-      <Divider from={BG.gray} to={BG.dark} variant="angle" />
-      <section className="relative isolate overflow-hidden bg-site-header py-20 text-center text-white md:py-28" aria-labelledby="new-arrival">
-        <img src={media('2024/07/single_product_10_1.jpg')} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />
-        <div className="site-container">
-          <p className="font-mont text-lg font-semibold">New Arrival</p>
-          <h2 id="new-arrival" className="site-h2 mt-3 !text-site-red">
-            Beautiful modern furniture
-          </h2>
-          {/* Source button pointed to "#"; now goes to the furniture category. */}
-          <a href="/product-category/office-furnitures/" className="site-btn site-btn-red mt-8">
-            Get yours!
-          </a>
+      <section className="site-dark relative py-24 lg:py-32" aria-labelledby="new-arrival">
+        <Edge color="dark" />
+        <div className="site-container grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <p data-fade="" className="site-eyebrow mb-5">
+              New Arrival
+            </p>
+            <h2 id="new-arrival" data-split="" className="site-title">
+              Beautiful modern furniture
+            </h2>
+            {/* Source button pointed to "#"; goes to the furniture category. */}
+            <a data-fade="0.2" href="/product-category/office-furnitures/" className="site-btn site-btn-primary mt-10">
+              Get yours! <Arrow />
+            </a>
+          </div>
+          <RevealImage src="2024/07/single_product_10_1.jpg" alt="" ratio="aspect-[4/3]" />
         </div>
       </section>
-      <Divider from={BG.dark} to={BG.gray} variant="wave" flip line={false} />
     </>
   );
 };
 
 // ── /product/<slug>/ ───────────────────────────────────────────────────────
 const QtyInput: React.FC<{ value: number; onChange: (n: number) => void; id: string; label: string }> = ({ value, onChange, id, label }) => (
-  <div className="inline-flex border border-site-line">
-    <button type="button" onClick={() => onChange(Math.max(1, value - 1))} className="flex h-12 w-11 items-center justify-center hover:bg-site-gray" aria-label="Decrease quantity">
+  <div className="inline-flex overflow-hidden border border-s-line-strong">
+    <button type="button" onClick={() => onChange(Math.max(1, value - 1))} className="flex h-12 w-11 items-center justify-center text-s-strong hover:bg-s-surface" aria-label="Decrease quantity">
       <Minus className="h-4 w-4" aria-hidden="true" />
     </button>
     <label htmlFor={id} className="sr-only">
@@ -322,9 +317,9 @@ const QtyInput: React.FC<{ value: number; onChange: (n: number) => void; id: str
       max={9999}
       value={value}
       onChange={(e) => onChange(Math.max(1, Math.min(9999, Number(e.target.value) || 1)))}
-      className="h-12 w-16 border-x border-site-line text-center font-semibold text-site-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+      className="h-12 w-16 border-x border-s-line-strong bg-transparent text-center font-semibold text-s-strong [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
     />
-    <button type="button" onClick={() => onChange(Math.min(9999, value + 1))} className="flex h-12 w-11 items-center justify-center hover:bg-site-gray" aria-label="Increase quantity">
+    <button type="button" onClick={() => onChange(Math.min(9999, value + 1))} className="flex h-12 w-11 items-center justify-center text-s-strong hover:bg-s-surface" aria-label="Increase quantity">
       <Plus className="h-4 w-4" aria-hidden="true" />
     </button>
   </div>
@@ -351,8 +346,10 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
 
   if (!products) {
     return (
-      <div className="site-container py-16">
-        <ProductGridSkeleton count={4} />
+      <div className="site-light py-16">
+        <div className="site-container">
+          <ProductGridSkeleton count={4} />
+        </div>
       </div>
     );
   }
@@ -362,7 +359,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <>
-      <div className="border-b border-site-line bg-site-gray py-4">
+      <div className="border-b border-s-line bg-site-paper py-5 text-s-fg">
         <div className="site-container">
           <Breadcrumbs
             items={[
@@ -374,34 +371,31 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
           />
         </div>
       </div>
-      <section className="py-12 md:py-16">
+      <section className="site-light py-12 md:py-20">
         <div className="site-container grid gap-10 md:grid-cols-2 lg:gap-16">
-          <div className="flex aspect-square items-center justify-center border border-site-line bg-white p-6">
+          <div className="flex aspect-square items-center justify-center border border-s-line bg-white p-8">
             <ProductImage src={product.image} alt={product.name} className="h-full w-full" eager />
           </div>
-          <div>
+          <div className="md:py-4">
             {product.category && (
-              <a
-                href={`/product-category/${product.category.slug}/`}
-                className="font-mont text-xs font-semibold uppercase tracking-[0.14em] text-[#b01316] hover:underline"
-              >
+              <a href={`/product-category/${product.category.slug}/`} className="site-eyebrow hover:underline">
                 {product.category.name}
               </a>
             )}
             {/* Defect 7: readable name as H1, SKU shown as a field. */}
-            <h1 className="mt-3 font-mont text-2xl font-bold leading-snug !text-site-ink md:text-3xl">{product.name}</h1>
-            <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-site-line py-4 text-[0.9375rem]">
-              <dt className="font-semibold text-site-ink">SKU</dt>
-              <dd className="font-mono">{product.sku}</dd>
-              <dt className="font-semibold text-site-ink">Price</dt>
+            <h1 className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-s-strong md:text-4xl">{product.name}</h1>
+            <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-y border-s-line py-5 text-[0.9375rem]">
+              <dt className="font-semibold text-s-strong">SKU</dt>
+              <dd className="font-mono text-s-strong">{product.sku}</dd>
+              <dt className="font-semibold text-s-strong">Price</dt>
               <dd>On request — add to your quote</dd>
             </dl>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <QtyInput id="qty" label={`Quantity of ${product.sku}`} value={qty} onChange={setQty} />
               <button
                 type="button"
-                className="site-btn site-btn-solid !min-h-12"
+                className="site-btn site-btn-primary"
                 onClick={() => {
                   quote.add({ slug: product.slug, sku: product.sku, name: product.name }, qty);
                   setAdded(true);
@@ -416,7 +410,7 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
                 <p className="flex flex-wrap items-center gap-2 text-[0.9375rem] text-green-800">
                   <Check className="h-4 w-4" aria-hidden="true" />
                   {inQuote.qty} in your quote.
-                  <a href="/request-quote/" className="font-semibold text-site-ink underline underline-offset-2">
+                  <a href="/request-quote/" className="font-semibold text-s-strong underline underline-offset-2">
                     View quote request
                   </a>
                 </p>
@@ -427,12 +421,13 @@ export const ProductPage: React.FC<{ slug: string }> = ({ slug }) => {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-site-line bg-site-gray py-14" aria-labelledby="related">
+        <section className="site-paper relative py-20 lg:py-24" aria-labelledby="related">
+          <Edge color="paper" />
           <div className="site-container">
-            <h2 id="related" className="font-mont text-xl font-bold uppercase tracking-wide">
+            <h2 id="related" className="site-subtitle">
               More in {product.category?.name}
             </h2>
-            <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
               {related.map((p) => (
                 <li key={p.slug}>
                   <ProductCard product={p} />

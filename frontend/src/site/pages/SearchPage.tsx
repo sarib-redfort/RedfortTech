@@ -3,7 +3,7 @@ import { useRouter } from '../../context/RouterContext';
 import { ABOUT, CONTACT, HOME, IT_INFRA, SERVICES } from '../content';
 import { POSTS, useProducts } from '../data';
 import { useSeo } from '../seo';
-import { ProductCard, ProductGridSkeleton } from '../ui';
+import { Arrow, Edge, PageHeader, ProductCard, ProductGridSkeleton } from '../ui';
 
 /** Static pages, indexed by title + their copy. */
 const PAGES: { title: string; href: string; text: string }[] = [
@@ -43,57 +43,58 @@ export const SearchPage: React.FC = () => {
 
   return (
     <>
-      <div className="bg-site-header py-12 text-white md:py-16">
-        <div className="site-container">
-          <h1 className="font-mont text-3xl font-bold uppercase tracking-wide !text-white md:text-4xl">
-            {q ? (
-              <>
-                Search results for “<span className="text-site-red">{q}</span>”
-              </>
-            ) : (
-              'Search'
-            )}
-          </h1>
-          <form
-            role="search"
-            className="mt-6 flex max-w-xl"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (draft.trim()) navigate(`/?s=${encodeURIComponent(draft.trim())}`);
-            }}
-          >
-            <label htmlFor="sp-q" className="sr-only">
-              Search
-            </label>
-            <input id="sp-q" name="s" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} className="site-input" />
-            <button type="submit" className="site-btn site-btn-red !min-h-[2.875rem]">
-              Search
-            </button>
-          </form>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Search"
+        title={
+          q ? (
+            <>
+              Results for “<span className="site-red">{q}</span>”
+            </>
+          ) : (
+            'Search'
+          )
+        }
+      >
+        <form
+          role="search"
+          className="flex max-w-xl gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (draft.trim()) navigate(`/?s=${encodeURIComponent(draft.trim())}`);
+          }}
+        >
+          <label htmlFor="sp-q" className="sr-only">
+            Search
+          </label>
+          <input id="sp-q" name="s" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} className="site-input" />
+          <button type="submit" className="site-btn site-btn-primary">
+            Search <Arrow />
+          </button>
+        </form>
+      </PageHeader>
 
-      <section className="py-12 md:py-16">
+      <section className="site-light relative py-16 md:py-20">
+        <Edge color="white" />
         <div className="site-container">
           {!terms.length ? (
             <p>Enter at least one word of two or more characters.</p>
           ) : (
             <>
-              <p aria-live="polite" className="text-site-muted">
+              <p aria-live="polite" className="text-s-muted">
                 {products ? `${total} result${total === 1 ? '' : 's'}` : 'Searching…'}
               </p>
 
               {pages.length + posts.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="font-mont text-lg font-bold uppercase tracking-wide">Pages &amp; articles</h2>
-                  <ul className="mt-4 divide-y divide-site-line border-y border-site-line">
+                  <h2 className="site-subtitle !text-xl">Pages &amp; articles</h2>
+                  <ul className="mt-4 divide-y divide-s-line border-y border-s-line">
                     {[...pages.map((p) => ({ key: p.href, href: p.href, title: p.title, kind: 'Page', text: '' })), ...posts.map((p) => ({ key: p.slug, href: `/${p.slug}/`, title: p.title, kind: 'Article', text: p.excerpt }))].map((r) => (
                       <li key={r.key} className="py-4">
-                        <p className="font-mont text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-site-muted">{r.kind}</p>
-                        <a href={r.href} className="font-mont font-bold text-site-ink hover:text-site-red">
+                        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-s-muted">{r.kind}</p>
+                        <a href={r.href} className="font-display text-lg font-bold text-s-strong hover:text-site-red">
                           {r.title}
                         </a>
-                        {r.text && <p className="mt-1 line-clamp-2 text-sm text-site-muted">{r.text}</p>}
+                        {r.text && <p className="mt-1 line-clamp-2 text-sm text-s-muted">{r.text}</p>}
                       </li>
                     ))}
                   </ul>
@@ -101,7 +102,7 @@ export const SearchPage: React.FC = () => {
               )}
 
               <div className="mt-12">
-                <h2 className="font-mont text-lg font-bold uppercase tracking-wide">Products {products && `(${prods.length})`}</h2>
+                <h2 className="site-subtitle !text-xl">Products {products && `(${prods.length})`}</h2>
                 {!products ? (
                   <div className="mt-6">
                     <ProductGridSkeleton count={4} />
@@ -116,20 +117,20 @@ export const SearchPage: React.FC = () => {
                       ))}
                     </ul>
                     {prods.length > 24 && (
-                      <a href={`/shop/?q=${encodeURIComponent(q)}`} className="site-btn mt-8">
+                      <a href={`/shop/?q=${encodeURIComponent(q)}`} className="site-btn site-btn-dark mt-8">
                         See all {prods.length} matching products
                       </a>
                     )}
                   </>
                 ) : (
-                  <p className="mt-4 text-site-muted">No products match.</p>
+                  <p className="mt-4 text-s-muted">No products match.</p>
                 )}
               </div>
 
               {products && total === 0 && (
                 <p className="mt-10">
                   Nothing found. Try a SKU, a product type (e.g. “chair”), or{' '}
-                  <a href="/contact/" className="font-semibold text-site-ink underline">
+                  <a href="/contact/" className="font-semibold text-s-strong underline decoration-site-red decoration-2 underline-offset-4">
                     ask our team
                   </a>
                   .
