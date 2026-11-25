@@ -22,17 +22,17 @@ export const Field: React.FC<FieldProps> = ({ id, label, error, required, hint, 
             *
           </span>
         ) : (
-          <span className="ml-1 font-normal normal-case tracking-normal text-site-muted">(optional)</span>
+          <span className="ml-1 font-normal normal-case tracking-normal text-s-muted">(optional)</span>
         )}
       </label>
       {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy, required })}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-site-muted">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-s-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-sm font-semibold text-[#b01316]">
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-semibold site-error">
           {error}
         </p>
       )}

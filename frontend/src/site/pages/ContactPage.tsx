@@ -6,7 +6,7 @@ import { Field } from '../Field';
 import { SocialLinks } from '../Footer';
 import { useSeo } from '../seo';
 import { EMAIL_RE, PHONE_RE, submitContact } from '../submit';
-import { BG, PageHero } from '../ui';
+import { Arrow, Edge, PageHero, SectionHeader } from '../ui';
 
 type Values = { fullName: string; email: string; phone: string; subject: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -62,17 +62,19 @@ const ContactForm: React.FC = () => {
     }
   };
 
+  const shell = 'border-t-2 border-site-red bg-site-paper p-6 sm:p-10';
+
   if (status === 'sent') {
     return (
-      <div role="status" className="flex flex-col items-start border border-site-line bg-white p-8">
-        <CheckCircle2 className="h-10 w-10 text-green-700" aria-hidden="true" />
-        <h3 className="mt-4 font-mont text-xl font-bold text-site-ink">Message sent</h3>
+      <div role="status" className={`${shell} flex flex-col items-start`}>
+        <CheckCircle2 className="h-12 w-12 text-site-red" strokeWidth={1.5} aria-hidden="true" />
+        <h3 className="mt-5 font-display text-2xl font-bold text-s-strong">Message sent</h3>
         <p className="mt-2">
           Thanks, {values.fullName.split(' ')[0]}. Our team will reply to {values.email} within one business day.
         </p>
         <button
           type="button"
-          className="site-btn mt-6"
+          className="site-btn site-btn-outline mt-8"
           onClick={() => {
             setValues({ fullName: '', email: '', phone: '', subject: '', message: '' });
             setStatus('idle');
@@ -85,29 +87,29 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className="space-y-5 border border-site-line bg-white p-6 sm:p-8" aria-labelledby="form-title">
-      <h2 id="form-title" className="font-mont text-2xl font-bold !text-site-navy">
+    <form ref={formRef} noValidate onSubmit={onSubmit} className={`${shell} space-y-5`} aria-labelledby="form-title">
+      <h2 id="form-title" className="site-subtitle">
         Send us a message
       </h2>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="c-fullName" label="Full name" required error={errors.fullName}>
-          {(p) => <input {...p} className="site-input" autoComplete="name" value={values.fullName} onChange={set('fullName')} />}
+          {(p) => <input {...p} className="site-input !bg-white" autoComplete="name" value={values.fullName} onChange={set('fullName')} />}
         </Field>
         <Field id="c-email" label="Email" required error={errors.email}>
-          {(p) => <input {...p} type="email" className="site-input" autoComplete="email" value={values.email} onChange={set('email')} />}
+          {(p) => <input {...p} type="email" className="site-input !bg-white" autoComplete="email" value={values.email} onChange={set('email')} />}
         </Field>
         <Field id="c-phone" label="Phone" required error={errors.phone}>
-          {(p) => <input {...p} type="tel" className="site-input" autoComplete="tel" value={values.phone} onChange={set('phone')} />}
+          {(p) => <input {...p} type="tel" className="site-input !bg-white" autoComplete="tel" value={values.phone} onChange={set('phone')} />}
         </Field>
         <Field id="c-subject" label="Subject" required error={errors.subject}>
-          {(p) => <input {...p} className="site-input" value={values.subject} onChange={set('subject')} />}
+          {(p) => <input {...p} className="site-input !bg-white" value={values.subject} onChange={set('subject')} />}
         </Field>
       </div>
       <Field id="c-message" label="Message" required error={errors.message}>
-        {(p) => <textarea {...p} rows={6} className="site-input" value={values.message} onChange={set('message')} />}
+        {(p) => <textarea {...p} rows={6} className="site-input !bg-white" value={values.message} onChange={set('message')} />}
       </Field>
       {status === 'error' && (
-        <p role="alert" className="border-l-4 border-site-red bg-red-50 px-4 py-3 text-sm text-[#8a0f14]">
+        <p role="alert" className="border-l-2 border-site-red bg-white px-4 py-3 text-sm text-[#8a0f14]">
           Your message was not sent. {serverError} You can also email{' '}
           <a className="underline" href={`mailto:${COMPANY.email}`}>
             {COMPANY.email}
@@ -115,12 +117,23 @@ const ContactForm: React.FC = () => {
           .
         </p>
       )}
-      <button type="submit" className="site-btn site-btn-solid w-full sm:w-auto" disabled={status === 'sending'}>
+      <button type="submit" className="site-btn site-btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Send message'}
+        {status !== 'sending' && <Arrow />}
       </button>
     </form>
   );
 };
+
+const InfoRow: React.FC<{ icon: React.ReactNode; title: string; children: React.ReactNode }> = ({ icon, title, children }) => (
+  <div className="flex gap-5 border-b border-s-line py-6 first:pt-0">
+    <span className="mt-0.5 text-site-red">{icon}</span>
+    <div className="min-w-0">
+      <p className="text-sm font-semibold text-s-muted">{title}</p>
+      <div className="mt-1.5 text-s-strong">{children}</div>
+    </div>
+  </div>
+);
 
 export const ContactPage: React.FC = () => {
   useSeo({
@@ -132,77 +145,62 @@ export const ContactPage: React.FC = () => {
   return (
     <>
       <PageHero
-        variant="split"
-        slides={['2019/04/ContactTitle.png']}
+        size="short"
+        scene
+        slides={['2024/06/shot-handsome-businessman-explaining-project-his-colleagues-coworking-place-1024x683.jpg']}
         lines={CONTACT.heroLines as [string, string]}
         intro={CONTACT.intro}
-        backdrop="#2c2e3d"
-        overlay={0.35}
-        size="short"
         eyebrow="Contact RedFort Tech"
-        waveTo={BG.gray}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
       />
 
-      <section className="bg-site-gray py-16 md:py-20">
-        <div className="site-container grid gap-10 lg:grid-cols-[2fr_3fr]">
+      <section className="site-light relative py-24 lg:py-32">
+        <Edge color="white" />
+        <div className="site-container grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
-            <h2 className="site-h2 !text-site-navy">Contact Details</h2>
-            <span className="site-rule mt-5" aria-hidden="true" />
-            <address className="mt-8 space-y-6 not-italic">
-              <div className="flex gap-4">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-site-red" aria-hidden="true" />
-                <div>
-                  <p className="font-mont text-xs font-bold uppercase tracking-wider text-site-ink">Our address</p>
-                  <p className="mt-1">
-                    {COMPANY.addressLines[0]}
-                    <br />
-                    {COMPANY.addressLines[1]}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Phone className="mt-1 h-5 w-5 shrink-0 text-site-red" aria-hidden="true" />
-                <div>
-                  <p className="font-mont text-xs font-bold uppercase tracking-wider text-site-ink">Our phones</p>
-                  <p className="mt-1">
-                    Company Main:{' '}
-                    <a href={COMPANY.phoneHref} className="text-site-ink underline-offset-2 hover:underline">
-                      {COMPANY.phone}
-                    </a>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <Printer className="h-4 w-4 text-site-muted" aria-hidden="true" />
-                    Company Fax: {COMPANY.fax}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Mail className="mt-1 h-5 w-5 shrink-0 text-site-red" aria-hidden="true" />
-                <div>
-                  <p className="font-mont text-xs font-bold uppercase tracking-wider text-site-ink">Email address</p>
-                  <a href={`mailto:${COMPANY.email}`} className="mt-1 inline-block text-site-ink underline-offset-2 hover:underline">
-                    {COMPANY.email}
+            <SectionHeader title="Contact Details" />
+            <address data-fade="0.15" className="mt-10 not-italic">
+              <InfoRow icon={<MapPin className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />} title="Our address">
+                {COMPANY.addressLines[0]}
+                <br />
+                {COMPANY.addressLines[1]}
+              </InfoRow>
+              <InfoRow icon={<Phone className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />} title="Our phones">
+                <p>
+                  Company Main:{' '}
+                  <a href={COMPANY.phoneHref} className="font-semibold hover:text-site-red">
+                    {COMPANY.phone}
                   </a>
-                </div>
-              </div>
+                </p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-s-fg">
+                  <Printer className="h-4 w-4 text-s-muted" aria-hidden="true" />
+                  Company Fax: {COMPANY.fax}
+                </p>
+              </InfoRow>
+              <InfoRow icon={<Mail className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />} title="Email address">
+                <a href={`mailto:${COMPANY.email}`} className="break-all font-semibold hover:text-site-red">
+                  {COMPANY.email}
+                </a>
+              </InfoRow>
             </address>
-            <p className="mt-8 font-mont text-xs font-bold uppercase tracking-wider text-site-ink">Visit us on social networks</p>
-            <div className="mt-2 inline-block bg-site-header">
-              <SocialLinks />
-            </div>
-            <p className="mt-8 leading-relaxed">{CONTACT.outro}</p>
+            <p className="mt-8 text-sm font-semibold text-s-muted">Visit us on social networks</p>
+            <SocialLinks className="mt-3 [&_a]:!border-[#cfcdc7] [&_a]:!text-site-black [&_a:hover]:!text-white" />
+            <p className="mt-10 leading-relaxed">{CONTACT.outro}</p>
           </div>
-          <ContactForm />
+          <div data-fade="0.2">
+            <ContactForm />
+          </div>
         </div>
       </section>
 
-      <section aria-label="Map">
+      <section aria-label="Map" className="site-paper relative">
+        <Edge color="paper" flip />
         <iframe
           title="Map showing RedFort Tech at 2251 Pimmit Dr, Falls Church, VA"
           src={CONTACT.mapSrc}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="block h-[26rem] w-full border-0"
+          className="block h-[28rem] w-full border-0 grayscale"
         />
       </section>
     </>
