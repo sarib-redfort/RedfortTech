@@ -439,15 +439,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Lenis smooth scroll (library-required classes)
-   --------------------------------------------------------------------------- */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-.lenis.lenis-scrolling iframe { pointer-events: none; }
-
-/* ---------------------------------------------------------------------------
    Scrollbar — light surface to match the page
    --------------------------------------------------------------------------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -894,47 +885,6 @@ html.lenis, html.lenis body { height: auto; }
   }
   [data-spotlight]:hover::before { opacity: 1; }
 
-  /* Cursor ring. Hidden until the first pointer move; never on touch. */
-  .site-cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 90;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: -1.25rem 0 0 -1.25rem;
-    border: 1.5px solid var(--color-site-red);
-    border-radius: 999px;
-    pointer-events: none;
-    opacity: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      margin 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s, opacity 0.3s;
-  }
-  .site-cursor.is-on { opacity: 1; }
-  .site-cursor.is-link { width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; background: rgb(222 24 27 / 0.1); }
-  .site-cursor.is-view {
-    width: 5.5rem;
-    height: 5.5rem;
-    margin: -2.75rem 0 0 -2.75rem;
-    background: var(--color-site-red);
-    border-color: var(--color-site-red);
-  }
-  .site-cursor.is-press { transform: scale(0.85); }
-  .site-cursor-label {
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .site-cursor.is-view .site-cursor-label { opacity: 1; }
-
   /* Reading progress along the very top edge. */
   .site-progress-bar {
     position: fixed;
@@ -997,13 +947,8 @@ html.lenis, html.lenis body { height: auto; }
     background-size: 28px 28px;
   }
 
-  /* Pulsing marker (approach intro). */
-  @keyframes site-pulse { 0% { box-shadow: 0 0 0 0 rgb(222 24 27 / 0.55); } 100% { box-shadow: 0 0 0 2.5rem rgb(222 24 27 / 0); } }
-  .site-pulse { animation: site-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-
   @media (prefers-reduced-motion: reduce) {
-    .site-cursor, .site-progress-bar { display: none !important; }
-    .site-pulse { animation: none; }
+    .site-progress-bar { display: none !important; }
     .cine-duo img { transition: none; }
   }
 }

@@ -47,7 +47,6 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
         slides={[page.heroImage]}
         lines={page.heroLines}
         long
-        scene
         eyebrow={nav?.label ?? 'RedFort Tech'}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Solutions' }, { label: nav?.label ?? page.sectionHeading }]}
         actions={
@@ -67,7 +66,7 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
         <Edge color="white" />
         <div className="site-container grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-24">
           <SectionHeader eyebrow="Overview" title={page.introHeading} id="intro" />
-          <p data-fade="0.15" data-words="scrub" className="font-serif text-[clamp(1.5rem,1.05rem+1.5vw,2.5rem)] leading-[1.2] tracking-[-0.01em] text-s-strong lg:pt-14">
+          <p data-fade="0.15" className="font-serif text-[clamp(1.5rem,1.05rem+1.5vw,2.5rem)] leading-[1.2] tracking-[-0.01em] text-s-strong lg:pt-14">
             {page.intro}
           </p>
         </div>

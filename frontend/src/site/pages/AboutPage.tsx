@@ -26,7 +26,6 @@ export const AboutPage: React.FC = () => {
     <>
       <PageHero
         size="tall"
-        scene
         slides={ABOUT.heroSlides}
         lines={splitTitle(ABOUT.heroTitle)}
         eyebrow="About RedFort Tech"
@@ -100,7 +99,7 @@ export const AboutPage: React.FC = () => {
         <div className="site-container grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <SectionHeader eyebrow="Vision" title="Our Vision" id="our-vision" />
-            <p data-fade="0.15" data-words="scrub" className="mt-8 font-serif text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-[1.25] text-white [&_strong]:font-normal [&_strong]:text-site-red" dangerouslySetInnerHTML={{ __html: ABOUT.vision }} />
+            <p data-fade="0.15" className="mt-8 font-serif text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-[1.25] text-white [&_strong]:font-normal [&_strong]:text-site-red" dangerouslySetInnerHTML={{ __html: ABOUT.vision }} />
           </div>
           <RevealImage src={ABOUT.visionImage} alt="Ceremony at the Virginia State Capitol" ratio="aspect-[4/3]" />
         </div>

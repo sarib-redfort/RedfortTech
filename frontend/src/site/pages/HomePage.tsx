@@ -1,10 +1,9 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { COMPANY, formatDate, media } from '../config';
 import { HOME, PARTNERS } from '../content';
 import { LISTED_POSTS, POST_CATEGORIES } from '../data';
 import { Logo } from '../Header';
-import { HEADER_H, SplitText, gsap, useDesktopMotion } from '../motion';
 import { useSeo } from '../seo';
 import { Arrow, Edge, ExtLinkProps, SectionHeader } from '../ui';
 
@@ -44,7 +43,7 @@ export const PostCard: React.FC<{ post: (typeof LISTED_POSTS)[number]; headingLe
   const href = `/${post.slug}/`;
   const cat = post.categories[0];
   return (
-    <article data-cursor="view" className="group relative flex h-full flex-col">
+    <article className="group relative flex h-full flex-col">
       <div className="site-media site-media-zoom aspect-[16/10]">
         {post.image ? (
           <img src={media(post.image)} alt="" loading="lazy" decoding="async" />
@@ -104,55 +103,36 @@ const CREDENTIALS = [
   { label: 'Headquarters', value: 'Falls Church, VA' },
 ];
 
-// ── Chapter 1: hero. A photo window opens to full screen as the headline parts. ──
+// ── Chapter 1: hero. Full-bleed photo under the headline. ─────────────────
 const HeroZoom: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
   const [l1, l2] = HOME.heroLines;
-
-  useDesktopMotion(ref, (el) => {
-    const win = el.querySelector<HTMLElement>('[data-win]');
-    const img = el.querySelector<HTMLElement>('[data-win] img');
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: el, pin: true, start: 'top top', end: '+=120%', scrub: 0.8 },
-    });
-    tl.fromTo(win, { clipPath: 'inset(24% 31% 24% 31%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 1 }, 0)
-      .fromTo(img, { scale: 1.4 }, { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
-      .fromTo(el.querySelector('[data-scrim]'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4)
-      .to('[data-l1]', { xPercent: -45, autoAlpha: 0, ease: 'power2.in', duration: 0.55 }, 0)
-      .to('[data-l2]', { xPercent: 45, autoAlpha: 0, ease: 'power2.in', duration: 0.55 }, 0)
-      .to('[data-before]', { autoAlpha: 0, y: -24, duration: 0.3 }, 0)
-      .fromTo('[data-after]', { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.75);
-    // The hero is the first thing on screen; animate the headline in after the intro.
-  });
 
   return (
     <section
-      ref={ref}
       data-hero=""
       data-hero-overlay=""
       className="relative isolate -mt-[4.5rem] flex h-[100svh] min-h-[38rem] flex-col overflow-hidden bg-site-black text-white"
       aria-labelledby="hero-title"
     >
-      {/* Photo window. Full-bleed by default; on large screens it starts small and opens up. */}
-      <div data-win="" className="cine-duo cine-duo-soft absolute inset-0 -z-10">
+      <div className="cine-duo cine-duo-soft absolute inset-0 -z-10">
         <img src={media(HOME.heroSlides[0])} alt="" fetchPriority="high" decoding="async" />
       </div>
-      {/* Darkening for the text that appears over the opened photo. */}
-      <div data-scrim="" aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(19,18,13,.9),rgba(19,18,13,.35)_60%,rgba(19,18,13,.55))]" />
+      {/* Darkening behind the text. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(19,18,13,.9),rgba(19,18,13,.35)_60%,rgba(19,18,13,.55))]" />
 
       <div className="site-container relative flex flex-1 flex-col items-center justify-center pt-20 text-center">
-        <p data-before="" data-fade="0.2" className="cine-label mb-8 text-white/70">
+        <p data-fade="0.2" className="cine-label mb-8 text-white/70">
           RedFort Technologies · Falls Church, Virginia
         </p>
         <h1 id="hero-title" className="w-full">
-          <span data-l1="" data-split="" className="cine-display cine-xl block !text-white">
+          <span data-split="" className="cine-display cine-xl block !text-white">
             {l1}
           </span>
-          <span data-l2="" data-fade="0.6" className="cine-serif mt-2 block text-[clamp(2.5rem,1rem+5.5vw,7rem)] leading-none text-site-red [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
+          <span data-fade="0.6" className="cine-serif mt-2 block text-[clamp(2.5rem,1rem+5.5vw,7rem)] leading-none text-site-red [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
             {l2}
           </span>
         </h1>
-        <div data-before="" data-fade="0.8" className="mt-12 flex flex-wrap justify-center gap-3">
+        <div data-fade="0.8" className="mt-12 flex flex-wrap justify-center gap-3">
           <a href="/about-us/" className="site-btn site-btn-primary">
             Who we are <Arrow />
           </a>
@@ -164,7 +144,7 @@ const HeroZoom: React.FC = () => {
 
       {/* Bottom padding clears the next section's angled edge, which overlaps this hero. */}
       <div className="site-container relative pb-16 sm:pb-20 lg:pb-24">
-        <div data-after="" className="flex flex-wrap items-end justify-between gap-8 border-t border-white/20 pt-7">
+        <div className="flex flex-wrap items-end justify-between gap-8 border-t border-white/20 pt-7">
           <dl className="grid flex-1 grid-cols-2 gap-x-10 gap-y-5 md:grid-cols-4">
             {CREDENTIALS.map((c) => (
               <div key={c.label}>
@@ -182,23 +162,10 @@ const HeroZoom: React.FC = () => {
   );
 };
 
-// ── Chapter 2: who we are. The statement lights up word by word. ──────────
+// ── Chapter 2: who we are. ────────────────────────────────────────────────
 const WhoWeAre: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
-  useDesktopMotion(ref, (el) => {
-    const p = el.querySelector<HTMLElement>('[data-words]');
-    if (!p) return;
-    const split = SplitText.create(p, { type: 'words' });
-    gsap.fromTo(
-      split.words,
-      { opacity: 0.14 },
-      { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, pin: true, start: 'top top', end: '+=90%', scrub: 0.5 } }
-    );
-    return () => split.revert();
-  });
-
   return (
-    <section ref={ref} className="site-light relative flex min-h-[100svh] items-center py-28" aria-labelledby="who-we-are">
+    <section className="site-light relative py-24 lg:py-32" aria-labelledby="who-we-are">
       <Edge color="white" />
       <div className="site-container grid gap-10 pt-10 lg:grid-cols-[1fr_3fr] lg:gap-16">
         <div>
@@ -208,7 +175,7 @@ const WhoWeAre: React.FC = () => {
           </h2>
         </div>
         <div>
-          <p data-words="" className="font-serif text-[clamp(1.75rem,1.1rem+2.4vw,3.5rem)] leading-[1.15] tracking-[-0.01em] text-s-strong">
+          <p data-fade="" className="font-serif text-[clamp(1.75rem,1.1rem+2.4vw,3.5rem)] leading-[1.15] tracking-[-0.01em] text-s-strong">
             {HOME.whoWeAre}
           </p>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -229,53 +196,21 @@ const WhoWeAre: React.FC = () => {
   );
 };
 
-// ── Chapter 3: what we offer. A horizontal run of large panels. ───────────
+// ── Chapter 3: what we offer. ─────────────────────────────────────────────
 const Offerings: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
-  useDesktopMotion(ref, (el) => {
-    const track = el.querySelector<HTMLElement>('[data-track]');
-    const bar = el.querySelector<HTMLElement>('[data-progress]');
-    if (!track) return;
-    const panels = gsap.utils.toArray<HTMLElement>(track.children);
-    gsap.set(track, { display: 'flex', width: 'max-content', gap: '2.5rem' });
-    gsap.set(panels, { width: 'min(68vw, 62rem)', flexShrink: 0 });
-    const dist = () => Math.max(0, track.scrollWidth - (el.clientWidth - track.offsetLeft * 2));
-    const move = gsap.to(track, {
-      x: () => -dist(),
-      ease: 'none',
-      scrollTrigger: { trigger: el, pin: true, start: 'top top', end: () => `+=${dist()}`, scrub: 0.8, invalidateOnRefresh: true },
-    });
-    if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${dist()}`, scrub: 0.8, invalidateOnRefresh: true } });
-    // Each photo drifts inside its frame as its panel travels across the screen.
-    panels.forEach((panel) => {
-      const img = panel.querySelector('img');
-      if (!img) return;
-      gsap.fromTo(
-        img,
-        { xPercent: -8, scale: 1.2 },
-        { xPercent: 8, scale: 1.2, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: move, start: 'left right', end: 'right left', scrub: true } }
-      );
-    });
-  });
-
   return (
-    <section ref={ref} className="site-dark relative flex min-h-[100svh] flex-col justify-center overflow-x-clip py-24 lg:py-16" aria-labelledby="offerings">
+    <section className="site-dark relative py-24 lg:py-32" aria-labelledby="offerings">
       <Edge color="dark" flip />
       <div className="site-container pt-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="cine-label text-white/60">RedFort Tech</p>
-            <h2 id="offerings" className="cine-display cine-lg mt-3">
-              What We <span className="cine-serif text-site-red">Offer</span>
-            </h2>
-          </div>
-          <div aria-hidden="true" className="hidden h-px w-56 overflow-hidden bg-white/20 lg:block">
-            <div data-progress="" className="h-full w-full origin-left bg-site-red" />
-          </div>
+        <div>
+          <p className="cine-label text-white/60">RedFort Tech</p>
+          <h2 id="offerings" className="cine-display cine-lg mt-3">
+            What We <span className="cine-serif text-site-red">Offer</span>
+          </h2>
         </div>
-        <ul data-track="" className="mt-12 grid gap-12 lg:mt-14">
+        <ul data-stagger="" className="mt-12 grid gap-12 lg:mt-14">
           {HOME.cards.map((c, i) => (
-            <li key={c.title} data-cursor="view" className="group relative grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-end">
+            <li key={c.title} className="group relative grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-end">
               <div className="cine-duo aspect-[4/3] md:aspect-[5/4]">
                 <img src={media(c.image)} alt="" loading="lazy" />
               </div>
@@ -309,20 +244,6 @@ const CAPABILITY_LOOK = [
 ];
 
 const Capabilities: React.FC = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  useDesktopMotion(ref, (el) => {
-    const panels = gsap.utils.toArray<HTMLElement>('[data-panel]', el);
-    // As the next panel slides over, the one beneath recedes.
-    panels.slice(0, -1).forEach((panel, i) => {
-      gsap.to(panel.querySelector('[data-panel-inner]'), {
-        scale: 0.9,
-        opacity: 0.35,
-        ease: 'none',
-        scrollTrigger: { trigger: panels[i + 1], start: 'top bottom', end: `top ${HEADER_H}px`, scrub: true },
-      });
-    });
-  });
-
   return (
     <>
       <section className="site-light relative py-24 lg:py-32" aria-labelledby="what-we-do">
@@ -341,18 +262,13 @@ const Capabilities: React.FC = () => {
           </p>
         </div>
       </section>
-      <div ref={ref}>
+      <div>
         {HOME.capabilities.map((c, i) => {
           const look = CAPABILITY_LOOK[i % CAPABILITY_LOOK.length];
           return (
-            <section
-              key={c.title}
-              data-panel=""
-              className={`${look.scope} relative lg:sticky lg:top-0 lg:h-[100svh]`}
-              aria-labelledby={`cap-${i}`}
-            >
+            <section key={c.title} className={`${look.scope} relative`} aria-labelledby={`cap-${i}`}>
               <Edge color={look.edge} flip={i % 2 === 1} />
-              <div data-panel-inner="" className="site-container grid h-full items-center gap-10 py-24 lg:grid-cols-2 lg:gap-20 lg:pb-12 lg:pt-28">
+              <div className="site-container grid items-center gap-10 py-24 lg:grid-cols-2 lg:gap-20 lg:py-28">
                 <div className="group relative">
                   <p aria-hidden="true" className="font-condensed text-lg font-semibold opacity-70">
                     {String(i + 1).padStart(2, '0')} / {String(HOME.capabilities.length).padStart(2, '0')}
@@ -380,40 +296,20 @@ const Capabilities: React.FC = () => {
   );
 };
 
-// ── Chapter 5: approach. A red circle grows to fill the screen. ───────────
+// ── Chapter 5: approach. ──────────────────────────────────────────────────
 const Approach: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
-  useDesktopMotion(ref, (el) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, pin: true, start: 'top top', end: '+=120%', scrub: 0.7 } });
-    // The circle grows out of the pulsing marker under the title.
-    tl.fromTo('[data-circle]', { clipPath: 'circle(0% at 50% 68%)' }, { clipPath: 'circle(120% at 50% 68%)', ease: 'power2.inOut', duration: 1 })
-      .to('[data-approach-intro]', { autoAlpha: 0, scale: 0.92, duration: 0.35 }, 0.1)
-      .from('[data-approach-title]', { yPercent: 60, autoAlpha: 0, duration: 0.4 }, 0.6)
-      .from('[data-approach-step]', { y: 60, autoAlpha: 0, stagger: 0.18, duration: 0.45 }, 0.8)
-      .to({}, { duration: 0.3 });
-  });
-
   return (
-    <section ref={ref} className="site-dark relative flex min-h-[100svh] items-center" aria-labelledby="our-approach">
+    <section className="site-dark relative" aria-labelledby="our-approach">
       <Edge color="dark" />
-      {/* Intro state (large screens): title, three step names, and the marker the red circle grows from. */}
-      <div aria-hidden="true" data-approach-intro="" className="absolute inset-0 hidden flex-col items-center justify-center text-center lg:flex">
-        <p className="cine-label text-white/50">Our approach</p>
-        <p className="cine-serif mt-4 text-[clamp(2rem,1rem+3.5vw,4.5rem)] leading-none text-white">Total Engagement Framework</p>
-        <p className="mt-6 font-condensed text-lg uppercase tracking-[0.2em] text-white/55">
-          {HOME.approach.map((a) => a.title).join('  ·  ')}
-        </p>
-        <span className="site-pulse absolute left-1/2 top-[68%] block h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-site-red" />
-      </div>
-      <div data-circle="" className="relative w-full self-stretch bg-site-red">
-        <div className="site-container flex min-h-[100svh] flex-col justify-center py-24">
+      <div className="relative w-full">
+        <div className="site-container flex flex-col justify-center py-24 lg:py-32">
           <p className="cine-label text-white/80">Total Engagement Framework</p>
-          <h2 id="our-approach" data-approach-title="" className="cine-display cine-lg mt-4 !text-white">
+          <h2 id="our-approach" data-split="" className="cine-display cine-lg mt-4 !text-white">
             Our Approach
           </h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+          <ol data-stagger="" className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
             {HOME.approach.map((a, i) => (
-              <li key={a.title} data-approach-step="" className={`md:px-8 md:first:pl-0 ${i ? 'md:border-l md:border-white/35' : ''}`}>
+              <li key={a.title} className={`md:px-8 md:first:pl-0 ${i ? 'md:border-l md:border-white/35' : ''}`}>
                 <p aria-hidden="true" className="font-condensed text-lg font-semibold text-white/75">
                   {String(i + 1).padStart(2, '0')}
                 </p>

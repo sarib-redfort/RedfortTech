@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useHeroScene } from './motion';
+import React, { useEffect, useState } from 'react';
 import {
   AppWindow,
   ArrowRight,
@@ -52,12 +51,11 @@ export type EdgeColor = keyof typeof EDGE;
  * Angled divider between sections. Placed as the first child of a `relative`
  * section (without overflow-hidden), it rises out of the section's top edge
  * in the section's own colour, slicing diagonally across the end of the
- * section above. The slope grows in as it scrolls into view (motion.ts).
+ * section above.
  */
 export const Edge: React.FC<{ color: EdgeColor; flip?: boolean }> = ({ color, flip }) => (
   <svg
     aria-hidden="true"
-    data-edge=""
     viewBox="0 0 1440 80"
     preserveAspectRatio="none"
     className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] z-[1] block h-10 w-full sm:h-14 lg:h-20"
@@ -81,14 +79,10 @@ interface HeroProps {
   long?: boolean;
   /** Strip along the bottom of the hero. */
   footer?: React.ReactNode;
-  /** Homepage-style scroll scene on large screens: the hero pins while its photo opens to full bleed. */
-  scene?: boolean;
 }
 
-export const PageHero: React.FC<HeroProps> = ({ slides, lines, eyebrow, intro, actions, crumbs, size = 'medium', long, footer, scene }) => {
+export const PageHero: React.FC<HeroProps> = ({ slides, lines, eyebrow, intro, actions, crumbs, size = 'medium', long, footer }) => {
   const [active, setActive] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
-  useHeroScene(heroRef, !!scene);
   useEffect(() => {
     if (slides.length < 2 || reducedMotion()) return;
     const t = window.setTimeout(() => setActive((i) => (i + 1) % slides.length), 6500);
@@ -104,12 +98,10 @@ export const PageHero: React.FC<HeroProps> = ({ slides, lines, eyebrow, intro, a
 
   return (
     <section
-      ref={heroRef}
       data-hero=""
       className={`site-dark relative isolate flex flex-col overflow-hidden ${heights[size]}`}
     >
-      {/* A scene hero runs its own timeline on the photo, so it skips the parallax drift. */}
-      <div data-parallax={scene ? undefined : ''} data-hero-win={scene ? '' : undefined} className="cine-duo cine-duo-soft !absolute inset-0 -z-20">
+      <div className="cine-duo cine-duo-soft !absolute inset-0 -z-20">
         {slides.map((src, i) => (
           <img
             key={src}
@@ -127,7 +119,6 @@ export const PageHero: React.FC<HeroProps> = ({ slides, lines, eyebrow, intro, a
       </div>
       {/* Scrim: solid behind the text, opening up towards the right. */}
       <div
-        data-scrim=""
         aria-hidden="true"
         className="absolute inset-0 -z-10"
         style={{
@@ -137,8 +128,7 @@ export const PageHero: React.FC<HeroProps> = ({ slides, lines, eyebrow, intro, a
       />
 
       <div className="site-container flex flex-1 items-center pb-28 pt-16 lg:pb-36 lg:pt-20">
-        {/* With a scene, the copy shares the screen with the photo window (motion.ts measures this box). */}
-        <div data-hero-copy="" className={scene ? 'max-w-4xl lg:max-w-[min(44rem,48vw)]' : 'max-w-4xl'}>
+        <div className="max-w-4xl">
           {crumbs && (
             <div data-fade="0" className="mb-8 text-white/70">
               <Breadcrumbs items={crumbs} />
@@ -318,10 +308,7 @@ export const RevealImage: React.FC<{ src: string; alt: string; className?: strin
   ratio = 'aspect-[4/3]',
 }) => (
   <div data-reveal="" className={`site-media cine-duo ${ratio} ${className}`}>
-    {/* Taller than the frame so the photo can drift inside it (data-drift, large screens). */}
-    <div data-drift="" className="absolute inset-x-0 -inset-y-[7%]">
-      <img src={media(src)} alt={alt} loading="lazy" decoding="async" />
-    </div>
+    <img src={media(src)} alt={alt} loading="lazy" decoding="async" />
   </div>
 );
 
