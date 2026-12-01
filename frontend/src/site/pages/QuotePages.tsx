@@ -181,7 +181,7 @@ export const RequestQuotePage: React.FC = () => {
               label="Notes"
               required={items.length === 0}
               error={errors.notes}
-              hint="Delivery address, deadline, contract vehicle (e.g. GSA MAS), or items not in the catalog."
+              hint="Delivery address, deadline, contract vehicle, or items not in the catalog."
             >
               {(p) => <textarea {...p} rows={5} className="site-input" value={values.notes} onChange={set('notes')} />}
             </Field>

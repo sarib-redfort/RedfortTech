@@ -25,7 +25,6 @@ export const SITE_URL = 'https://redforttech.com';
 export const COMPANY = {
   name: 'RedFort Tech',
   legalName: 'RedFort Technologies LLC',
-  gsaMas: '47QTCA24D00A9',
   addressLines: ['2251 Pimmit Dr, Unit 229', 'Falls Church, VA 22043'],
   phone: '(571) 423-0424',
   phoneHref: 'tel:+15714230424',
@@ -62,7 +61,7 @@ export const SOLUTIONS_NAV: SolutionItem[] = [
   { label: 'Staffing Solutions', href: '/staffing-solutions/', icon: 'staffing', description: 'Traditional, temp-to-hire, direct hire, payrolling.' },
   { label: 'Integration Solutions', href: '/integration-solutions/', icon: 'integration', description: 'Cloud, data and application integration.' },
   { label: 'Management Solutions', href: '/management-solutions/', icon: 'management', description: 'Application management, IT consulting, disaster recovery.' },
-  { label: 'IT Infra & Office Supplies', href: '/it-infra-office-supplies/', icon: 'infra', description: 'GSA MAS contract holder: IT products and supplies.' },
+  { label: 'IT Infra & Office Supplies', href: '/it-infra-office-supplies/', icon: 'infra', description: 'IT products, infrastructure and office supplies.' },
 ];
 
 export type TopNavItem = NavItem | { label: string; children: SolutionItem[] };

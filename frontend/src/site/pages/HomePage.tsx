@@ -5,7 +5,7 @@ import { HOME, PARTNERS } from '../content';
 import { LISTED_POSTS, POST_CATEGORIES } from '../data';
 import { Logo } from '../Header';
 import { useSeo } from '../seo';
-import { Arrow, Edge, ExtLinkProps, SectionHeader } from '../ui';
+import { Arrow, CtaBand, Edge, ExtLinkProps, SectionHeader } from '../ui';
 
 // ── Branded cover for posts without an image ───────────────────────────────
 /** Small stable hash so each post gets its own variation, the same on every render. */
@@ -84,24 +84,27 @@ const NoBreakHyphens: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-/**
- * Filler cells after the partner logos so the last row is full at 6 columns (lg).
- * At least one cell (the "All partners" link) is always rendered.
- */
-const partnerFill = (n: number) => {
-  const rem = (n + 1) % 6;
-  return 1 + (rem ? 6 - rem : 0);
-};
-
 /** Partner names whose logo is a solid circle rather than a wordmark (matches PARTNERS[].name). */
 const ROUND_MARKS = new Set(['Dell', 'HP']);
 
 const CREDENTIALS = [
-  { label: 'GSA MAS', value: COMPANY.gsaMas },
   { label: 'Quality', value: 'ISO 9001:2015' },
   { label: 'Maturity', value: 'CMMI Level 1' },
   { label: 'Headquarters', value: 'Falls Church, VA' },
 ];
+
+/** One title style for every card on the home page (offers, capabilities, approach). */
+const CARD_TITLE = 'cine-display text-[clamp(1.5rem,1.25rem+0.8vw,2rem)] !leading-none';
+
+/** Card photos live in /public/images (bundled with the site); older entries are WordPress uploads. */
+const cardImage = (p: string) => (p.startsWith('/images/') ? p : media(p));
+
+/** "01 / 04" counter above card titles. */
+const Counter: React.FC<{ i: number; n: number; className?: string }> = ({ i, n, className = 'text-site-red' }) => (
+  <span aria-hidden="true" className={`block font-condensed text-lg font-semibold ${className}`}>
+    {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+  </span>
+);
 
 // ── Chapter 1: hero. Full-bleed photo under the headline. ─────────────────
 const HeroZoom: React.FC = () => {
@@ -145,7 +148,7 @@ const HeroZoom: React.FC = () => {
       {/* Bottom padding clears the next section's angled edge, which overlaps this hero. */}
       <div className="site-container relative pb-16 sm:pb-20 lg:pb-24">
         <div className="flex flex-wrap items-end justify-between gap-8 border-t border-white/20 pt-7">
-          <dl className="grid flex-1 grid-cols-2 gap-x-10 gap-y-5 md:grid-cols-4">
+          <dl className="grid flex-1 grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-3">
             {CREDENTIALS.map((c) => (
               <div key={c.label}>
                 <dt className="cine-label text-white/55">{c.label}</dt>
@@ -162,167 +165,153 @@ const HeroZoom: React.FC = () => {
   );
 };
 
-// ── Chapter 2: who we are. ────────────────────────────────────────────────
-const WhoWeAre: React.FC = () => {
-  return (
-    <section className="site-light relative py-24 lg:py-32" aria-labelledby="who-we-are">
-      <Edge color="white" />
-      <div className="site-container grid gap-10 pt-10 lg:grid-cols-[1fr_3fr] lg:gap-16">
-        <div>
-          <p className="cine-label text-site-red">About RedFort Tech</p>
-          <h2 id="who-we-are" className="cine-display cine-md mt-4">
-            Who We Are
-          </h2>
-        </div>
-        <div>
-          <p data-fade="" className="font-serif text-[clamp(1.75rem,1.1rem+2.4vw,3.5rem)] leading-[1.15] tracking-[-0.01em] text-s-strong">
-            {HOME.whoWeAre}
-          </p>
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href="/about-us/" className="site-btn site-btn-dark">
-              Learn more
-              <span className="sr-only"> about RedFort Tech</span>
-              <Arrow />
-            </a>
-            <a href={media(COMPANY.capabilityStatement)} target="_blank" rel="noopener noreferrer" className="site-link">
-              Capability Statement
-              <span className="sr-only"> (PDF, opens in a new tab)</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// ── Chapter 3: what we offer. ─────────────────────────────────────────────
-const Offerings: React.FC = () => {
-  return (
-    <section className="site-dark relative py-24 lg:py-32" aria-labelledby="offerings">
-      <Edge color="dark" flip />
-      <div className="site-container pt-8">
-        <div>
-          <p className="cine-label text-white/60">RedFort Tech</p>
-          <h2 id="offerings" className="cine-display cine-lg mt-3">
-            What We <span className="cine-serif text-site-red">Offer</span>
-          </h2>
-        </div>
-        <ul data-stagger="" className="mt-12 grid gap-12 lg:mt-14">
-          {HOME.cards.map((c, i) => (
-            <li key={c.title} className="group relative grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-end">
-              <div className="cine-duo aspect-[4/3] md:aspect-[5/4]">
-                <img src={media(c.image)} alt="" loading="lazy" />
-              </div>
-              <div className="flex flex-col pb-2">
-                <span aria-hidden="true" className="font-condensed text-lg font-semibold text-site-red">
-                  {String(i + 1).padStart(2, '0')} / {String(HOME.cards.length).padStart(2, '0')}
-                </span>
-                <h3 className="cine-display mt-4 text-[clamp(2rem,1.3rem+2.2vw,3.25rem)] !leading-[0.95]">
-                  <NoBreakHyphens text={c.title} />
-                </h3>
-                <p className="mt-5 max-w-md leading-relaxed text-s-muted">{c.text}</p>
-                <a href={c.href} {...ExtLinkProps(c.href)} className="site-link mt-8 self-start after:absolute after:inset-0 after:content-['']">
-                  {c.cta}
-                  <span className="sr-only">: {c.title}</span>
-                  {c.href.startsWith('/') ? <Arrow /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
-
-// ── Chapter 4: capabilities. Full-screen panels stack over each other. ────
-const CAPABILITY_LOOK = [
-  { scope: 'site-dark', edge: 'dark' as const, image: '2024/08/blocks-image-05.jpg' },
-  { scope: 'site-light', edge: 'white' as const, image: '2024/07/blocks-image-322.jpg' },
-  { scope: 'site-dark !bg-site-red [&_.site-link_svg]:!text-white', edge: 'red' as const, image: '2024/06/shot-handsome-businessman-explaining-project-his-colleagues-coworking-place-1024x683.jpg' },
-];
-
-const Capabilities: React.FC = () => {
-  return (
-    <>
-      <section className="site-light relative py-24 lg:py-32" aria-labelledby="what-we-do">
-        <Edge color="white" />
-        <div className="site-container grid gap-10 lg:grid-cols-2 lg:gap-24">
-          <div>
-            <p data-fade="" className="cine-label text-site-red">
-              What we do
-            </p>
-            <h2 id="what-we-do" data-split="" className="cine-display cine-lg mt-4">
-              Our Capabilities
-            </h2>
-          </div>
-          <p data-fade="0.15" className="site-lead self-end">
-            {HOME.whatWeDo}
-          </p>
-        </div>
-      </section>
+// ── Who we are. ───────────────────────────────────────────────────────────
+const WhoWeAre: React.FC = () => (
+  <section className="site-light relative py-24 lg:py-32" aria-labelledby="who-we-are">
+    <Edge color="white" />
+    <div className="site-container grid gap-10 pt-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <SectionHeader eyebrow="About RedFort Tech" title="Who We Are" id="who-we-are" />
       <div>
-        {HOME.capabilities.map((c, i) => {
-          const look = CAPABILITY_LOOK[i % CAPABILITY_LOOK.length];
-          return (
-            <section key={c.title} className={`${look.scope} relative`} aria-labelledby={`cap-${i}`}>
-              <Edge color={look.edge} flip={i % 2 === 1} />
-              <div className="site-container grid items-center gap-10 py-24 lg:grid-cols-2 lg:gap-20 lg:py-28">
-                <div className="group relative">
-                  <p aria-hidden="true" className="font-condensed text-lg font-semibold opacity-70">
-                    {String(i + 1).padStart(2, '0')} / {String(HOME.capabilities.length).padStart(2, '0')}
-                  </p>
-                  <h3 id={`cap-${i}`} className="cine-display cine-lg mt-4">
-                    <a href={c.href} className="after:absolute after:inset-0 after:content-['']">
-                      {c.title.split(' ')[0]}
-                      <span className="cine-serif block">{c.title.split(' ').slice(1).join(' ')}</span>
-                    </a>
-                  </h3>
-                  <p className="site-lead mt-8 max-w-lg">{c.text}</p>
-                  <span aria-hidden="true" className="site-link mt-8">
-                    Explore <Arrow />
-                  </span>
-                </div>
-                <div className="cine-duo aspect-[4/3] lg:aspect-[4/5] lg:max-h-[70vh] lg:w-full">
-                  <img src={media(look.image)} alt="" loading="lazy" />
-                </div>
-              </div>
-            </section>
-          );
-        })}
-      </div>
-    </>
-  );
-};
-
-// ── Chapter 5: approach. ──────────────────────────────────────────────────
-const Approach: React.FC = () => {
-  return (
-    <section className="site-dark relative" aria-labelledby="our-approach">
-      <Edge color="dark" />
-      <div className="relative w-full">
-        <div className="site-container flex flex-col justify-center py-24 lg:py-32">
-          <p className="cine-label text-white/80">Total Engagement Framework</p>
-          <h2 id="our-approach" data-split="" className="cine-display cine-lg mt-4 !text-white">
-            Our Approach
-          </h2>
-          <ol data-stagger="" className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-            {HOME.approach.map((a, i) => (
-              <li key={a.title} className={`md:px-8 md:first:pl-0 ${i ? 'md:border-l md:border-white/35' : ''}`}>
-                <p aria-hidden="true" className="font-condensed text-lg font-semibold text-white/75">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <h3 className="cine-display mt-3 text-4xl !text-white">{a.title}</h3>
-                <p className="mt-4 leading-relaxed text-white/90">{a.text}</p>
-              </li>
-            ))}
-          </ol>
+        <p data-fade="" className="site-lead text-justify">
+          {HOME.whoWeAre}
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="/about-us/" className="site-btn site-btn-dark">
+            Learn more
+            <span className="sr-only"> about RedFort Tech</span>
+            <Arrow />
+          </a>
+          <a href={media(COMPANY.capabilityStatement)} target="_blank" rel="noopener noreferrer" className="site-link">
+            Capability Statement
+            <span className="sr-only"> (PDF, opens in a new tab)</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
+
+// ── What we offer: two cards per row. ─────────────────────────────────────
+const Offerings: React.FC = () => (
+  <section className="site-dark relative py-24 lg:py-32" aria-labelledby="offerings">
+    <Edge color="dark" flip />
+    <div className="site-container pt-8">
+      <SectionHeader eyebrow="RedFort Tech" title="What We Offer" id="offerings" />
+      <ul data-stagger="" className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        {HOME.cards.map((c, i) => (
+          <li key={c.title} className="group relative flex flex-col">
+            <div className="cine-duo aspect-[16/10]">
+              <img src={cardImage(c.image)} alt="" loading="lazy" />
+            </div>
+            <div className="flex flex-1 flex-col pt-7">
+              <Counter i={i} n={HOME.cards.length} />
+              <h3 className={`${CARD_TITLE} mt-3`}>
+                <NoBreakHyphens text={c.title} />
+              </h3>
+              <p className="mt-4 leading-relaxed text-s-muted">{c.text}</p>
+              <a href={c.href} {...ExtLinkProps(c.href)} className="site-link mt-auto self-start pt-6 after:absolute after:inset-0 after:content-['']">
+                {c.cta}
+                <span className="sr-only">: {c.title}</span>
+                {c.href.startsWith('/') ? <Arrow /> : <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+// ── Capabilities: three cards in one row. ─────────────────────────────────
+
+const Capabilities: React.FC = () => (
+  <section className="site-light relative py-24 lg:py-32" aria-labelledby="what-we-do">
+    <Edge color="white" />
+    <div className="site-container">
+      <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <SectionHeader eyebrow="What we do" title="Our Capabilities" id="what-we-do" />
+        <p data-fade="0.15" className="site-lead text-justify">
+          {HOME.whatWeDo}
+        </p>
+      </div>
+      <ul data-stagger="" className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {HOME.capabilities.map((c, i) => (
+          <li key={c.title} className="group relative flex flex-col">
+            <div className="cine-duo aspect-[4/3]">
+              <img src={cardImage(c.image)} alt="" loading="lazy" />
+            </div>
+            <div className="flex flex-1 flex-col pt-7">
+              <Counter i={i} n={HOME.capabilities.length} />
+              <h3 className={`${CARD_TITLE} mt-3`}>
+                <a href={c.href} className="after:absolute after:inset-0 after:content-['']">
+                  {c.title}
+                </a>
+              </h3>
+              <p className="mt-4 leading-relaxed text-s-muted">{c.text}</p>
+              <span aria-hidden="true" className="site-link mt-auto self-start pt-6">
+                Explore <Arrow />
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+// ── Approach. ─────────────────────────────────────────────────────────────
+const Approach: React.FC = () => (
+  <section className="site-dark relative py-24 lg:py-32" aria-labelledby="our-approach">
+    <Edge color="dark" />
+    <div className="site-container">
+      <SectionHeader eyebrow="Total Engagement Framework" title="Our Approach" id="our-approach" />
+      <ol data-stagger="" className="mt-14 grid gap-12 md:grid-cols-3 md:gap-0">
+        {HOME.approach.map((a, i) => (
+          <li key={a.title} className={`md:px-10 md:first:pl-0 md:last:pr-0 ${i ? 'md:border-l md:border-white/25' : ''}`}>
+            <Counter i={i} n={HOME.approach.length} className="text-white/70" />
+            <h3 className={`${CARD_TITLE} mt-3`}>{a.title}</h3>
+            <p className="site-lead mt-5 !text-white/90">{a.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
+
+// ── Who we work with: heading on the left, an even logo grid on the right. ──
+const Partners: React.FC = () => (
+  <section className="site-paper relative py-24 lg:py-32" aria-labelledby="partners">
+    <Edge color="paper" />
+    <div className="site-container grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div>
+        <SectionHeader eyebrow="Partners" title="Who We Work With" id="partners" />
+        <a data-fade="0.2" href="/it-infra-office-supplies/" className="site-link mt-8">
+          IT Infra &amp; Office Supplies <Arrow />
+        </a>
+      </div>
+      {/* 11 logos + the closing link = 12 cells: full rows at 2, 3 and 4 columns. */}
+      <ul data-stagger="" aria-label="Technology partners" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {PARTNERS.map((p) => (
+          <li key={p.name} className="flex h-28 items-center justify-center border border-s-line bg-white px-5 transition-colors duration-300 hover:border-s-line-strong">
+            {/* Logo files are padded squares; the solid round marks fill theirs, so they are
+                drawn smaller to sit at the same visual weight as the wordmarks. */}
+            <img src={media(p.logo)} alt={p.name} loading="lazy" className={`${ROUND_MARKS.has(p.name) ? 'h-12' : 'h-20'} w-auto object-contain`} />
+          </li>
+        ))}
+        <li className="flex h-28">
+          <a href="/it-infra-office-supplies/" className="group flex h-full w-full flex-col justify-between bg-site-black p-5 text-white">
+            <span className="cine-label text-white/55">Partners</span>
+            <span className="flex items-end justify-between gap-3 font-condensed text-xl font-semibold uppercase leading-none">
+              View all
+              <ArrowUpRight className="h-5 w-5 text-site-red" aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+);
 
 export const HomePage: React.FC = () => {
   useSeo({
@@ -341,58 +330,7 @@ export const HomePage: React.FC = () => {
       <Offerings />
       <Capabilities />
       <Approach />
-
-      {/* HM-06: Who we work with */}
-      <section className="site-paper relative py-24 lg:py-32" aria-labelledby="partners">
-        <Edge color="paper" />
-        <div className="site-container">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p data-fade="" className="cine-label text-site-red">
-                Partners
-              </p>
-              <h2 id="partners" data-split="" className="cine-display cine-lg mt-4">
-                Who We <span className="cine-serif">Work With</span>
-              </h2>
-            </div>
-            <a data-fade="0.2" href="/it-infra-office-supplies/" className="site-link">
-              IT Infra &amp; Office Supplies <Arrow />
-            </a>
-          </div>
-          <ul data-stagger="" aria-label="Technology partners" className="mt-14 grid grid-cols-2 border-l border-t border-s-line sm:grid-cols-3 lg:grid-cols-6">
-            {PARTNERS.map((p) => (
-              <li key={p.name} data-spotlight="" className="group flex h-36 items-center justify-center border-b border-r border-s-line bg-white px-6 lg:h-40">
-                {/* Logo files are padded squares; the solid round marks fill theirs, so they are
-                    drawn smaller to sit at the same visual weight as the wordmarks. */}
-                <img
-                  src={media(p.logo)}
-                  alt={p.name}
-                  loading="lazy"
-                  className={`${ROUND_MARKS.has(p.name) ? 'h-14' : 'h-24'} w-auto object-contain opacity-70 grayscale transition duration-500 group-hover:scale-[1.06] group-hover:opacity-100 group-hover:grayscale-0`}
-                />
-              </li>
-            ))}
-            {/* Closing cell keeps the wall complete on every column count. */}
-            {Array.from({ length: partnerFill(PARTNERS.length) }, (_, i) => (
-              <li
-                key={`fill-${i}`}
-                aria-hidden={i > 0 ? true : undefined}
-                className={`items-center justify-center border-b border-r border-s-line bg-site-black ${i === 0 ? 'flex' : 'hidden lg:flex'}`}
-              >
-                {i === 0 && (
-                  <a href="/it-infra-office-supplies/" className="group flex h-full w-full flex-col justify-between p-5 text-white">
-                    <span className="cine-label text-white/55">GSA MAS</span>
-                    <span className="flex items-end justify-between gap-3 font-condensed text-2xl font-semibold uppercase leading-none">
-                      All partners
-                      <ArrowUpRight className="h-5 w-5 text-site-red transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Partners />
 
       {/* HM-07: Latest news — newest posts, not a hard-coded set */}
       <section className="site-light relative py-24 lg:py-32" aria-labelledby="latest-news">
@@ -412,31 +350,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Final scene: full red. */}
-      <section className="site-dark relative isolate flex min-h-[80svh] items-center overflow-x-clip !bg-site-red py-28" aria-labelledby="home-cta">
-        <Edge color="red" />
-        {/* Outlined wordmark drifting behind the headline. Decorative. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-6 -z-10 overflow-hidden">
-          <p className="site-marquee site-outline-text flex w-max gap-[0.3em] text-[clamp(6rem,4rem+10vw,16rem)] [animation-duration:40s]">
-            {Array.from({ length: 4 }, (_, i) => (
-              <span key={i}>RedFort Technologies ·</span>
-            ))}
-          </p>
-        </div>
-        <div className="site-container">
-          <h2 id="home-cta" data-split="" className="cine-display cine-xl max-w-6xl !text-white">
-            Ready to talk about <span className="cine-serif">your agency’s needs?</span>
-          </h2>
-          <div data-fade="0.3" className="mt-14 flex flex-wrap gap-3">
-            <a href="/contact/" className="site-btn site-btn-light">
-              Contact us <Arrow />
-            </a>
-            <a href={COMPANY.phoneHref} className="site-btn site-btn-outline !border-white !text-white hover:!text-site-red">
-              {COMPANY.phone}
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand id="home-cta" title="Ready to talk about your agency’s needs?" />
     </>
   );
 };

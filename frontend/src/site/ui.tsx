@@ -272,18 +272,17 @@ export const CtaBand: React.FC<{ title: string; text?: string; actions?: React.R
         ))}
       </p>
     </div>
-    <div className="site-container grid items-end gap-10 lg:grid-cols-[1.6fr_1fr]">
-      <div>
-        <h2 id={id} data-split="" className="site-title !text-white">
-          {title}
-        </h2>
-        {text && (
-          <p data-fade="0.15" className="site-lead mt-6 max-w-2xl !text-white/90">
-            {text}
-          </p>
-        )}
-      </div>
-      <div data-fade="0.25" className="flex flex-wrap gap-3 lg:justify-end">
+    {/* Title runs the full width so it sits on one line on desktop; buttons go below. */}
+    <div className="site-container">
+      <h2 id={id} data-split="" className="site-title !text-white">
+        {title}
+      </h2>
+      {text && (
+        <p data-fade="0.15" className="site-lead mt-6 max-w-2xl !text-white/90">
+          {text}
+        </p>
+      )}
+      <div data-fade="0.25" className="mt-10 flex flex-wrap gap-3">
         {actions ?? (
           <>
             <a href="/contact/" className="site-btn site-btn-light">

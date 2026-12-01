@@ -33,11 +33,11 @@ export const SOLUTION_ICONS: Record<SolutionItem['icon'], React.ComponentType<{ 
 export const Logo: React.FC<{ variant?: 'light' | 'dark'; className?: string }> = ({ variant = 'dark', className = 'h-10 w-auto' }) =>
   variant === 'light' ? (
     <img
-      src={media(COMPANY.logoLight)}
-      srcSet={`${media(COMPANY.logoLight)} 1x, ${media(COMPANY.logoLight.replace('_1x.png', '_2x.png'))} 2x`}
+      // The 2x file (328x106) on every screen: the header shows it above its 1x height of 53px.
+      src={media(COMPANY.logoLight.replace('_1x.png', '_2x.png'))}
       alt="RedFort Tech"
-      width={164}
-      height={53}
+      width={328}
+      height={106}
       className={className}
     />
   ) : (
@@ -191,10 +191,7 @@ const SolutionsMenu: React.FC<{ isActive: (href: string) => boolean; overlay: bo
               );
             })}
           </ul>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e1dd] bg-site-paper px-8 py-4">
-            <p className="text-sm text-[#67645e]">
-              GSA MAS <span className="ml-1 font-semibold text-site-black">{COMPANY.gsaMas}</span>
-            </p>
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#e2e1dd] bg-site-paper px-8 py-4">
             <a href="/request-quote/" onClick={() => setOpen(false)} className="site-link">
               Request a quote <Arrow />
             </a>
@@ -284,10 +281,6 @@ export const Header: React.FC = () => {
       <div className="hidden bg-site-black text-[0.8125rem] text-white/70 lg:block">
         <div className="mx-auto flex h-9 max-w-[90rem] items-center justify-between gap-6 px-6">
           <p className="flex items-center gap-4">
-            <span>
-              GSA MAS <span className="font-semibold text-white">{COMPANY.gsaMas}</span>
-            </span>
-            <span aria-hidden="true" className="h-3 w-px bg-white/20" />
             <span>ISO 9001:2015</span>
             <span aria-hidden="true" className="h-3 w-px bg-white/20" />
             <span>CMMI Level 1</span>
@@ -316,7 +309,7 @@ export const Header: React.FC = () => {
       >
         <div className="mx-auto flex h-[4.5rem] max-w-[90rem] items-center gap-4 px-4 sm:px-6">
           <a href="/" className="flex shrink-0 items-center" aria-label="RedFort Tech home">
-            <Logo variant={solid ? 'dark' : 'light'} className="h-10 w-auto sm:h-11" />
+            <Logo variant={solid ? 'dark' : 'light'} className="h-10 w-auto min-[360px]:h-12 sm:h-14" />
           </a>
 
           <nav aria-label="Primary" className="mx-auto hidden h-full lg:block">
@@ -411,7 +404,7 @@ export const Header: React.FC = () => {
           }`}
         >
           <div className="flex h-[4.5rem] items-center justify-between border-b border-[#e2e1dd] px-5">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-12 w-auto" />
             <button type="button" onClick={() => setDrawer(false)} className="flex h-11 items-center gap-2 px-2 text-sm font-semibold text-site-black hover:text-site-red">
               Close <X className="h-5 w-5" aria-hidden="true" />
             </button>

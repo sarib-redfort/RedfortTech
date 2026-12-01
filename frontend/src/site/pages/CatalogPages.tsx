@@ -191,7 +191,7 @@ export const ShopPage: React.FC<{ categorySlug: string | null; page: number }> =
     title: page > 1 ? `${title.replace(' - RedFort Tech', '')} - Page ${page} - RedFort Tech` : title,
     description: category
       ? `${category.count} ${category.name.toLowerCase()} products available from RedFort Technologies. Add items to a quote request and our team will reply with pricing.`
-      : 'Browse 1,990 office supplies, furniture, accessories, medical, home & kitchen and food products from RedFort Technologies, a GSA MAS contract holder.',
+      : 'Browse 1,990 office supplies, furniture, accessories, medical, home & kitchen and food products from RedFort Technologies.',
   });
 
   if (categorySlug && !category) return <NotFoundPage />;

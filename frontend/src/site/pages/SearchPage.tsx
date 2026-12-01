@@ -14,7 +14,7 @@ const PAGES: { title: string; href: string; text: string }[] = [
     href: `/${s.slug}/`,
     text: [s.introHeading, s.intro, s.sectionHeading, ...s.cards.map((c) => c.title + ' ' + c.text), s.body, s.passion].join(' '),
   })),
-  { title: 'IT Infra & Office Supplies', href: '/it-infra-office-supplies/', text: [IT_INFRA.intro, IT_INFRA.waiting, IT_INFRA.gsa, 'GSA MAS'].join(' ') },
+  { title: 'IT Infra & Office Supplies', href: '/it-infra-office-supplies/', text: [IT_INFRA.intro, IT_INFRA.waiting, IT_INFRA.gsa].join(' ') },
   { title: 'Contact', href: '/contact/', text: CONTACT.intro + ' address phone email fax' },
   { title: 'Request a Quote', href: '/request-quote/', text: 'quote pricing order request' },
 ].map((p) => ({ ...p, text: p.text.replace(/<[^>]+>/g, ' ') }));
