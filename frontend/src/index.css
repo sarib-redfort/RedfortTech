@@ -599,16 +599,15 @@
   .site-title {
     font-family: var(--font-condensed, var(--font-display));
     font-weight: 700;
-    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4.25rem);
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
     line-height: 0.95;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--s-strong);
     text-wrap: balance;
   }
-  /* Red accent words inside big headings become the homepage's italic serif. */
-  .site-display .site-red,
-  .site-title .site-red {
+  /* Red accent words inside hero headlines become the italic serif. Section titles stay one font. */
+  .site-display .site-red {
     font-family: var(--font-serif, Georgia, serif);
     font-style: italic;
     font-weight: 400;

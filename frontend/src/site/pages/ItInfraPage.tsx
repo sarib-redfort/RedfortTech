@@ -1,5 +1,4 @@
 import React from 'react';
-import { COMPANY, media } from '../config';
 import { IT_INFRA, PARTNERS, QNAP } from '../content';
 import { useSeo } from '../seo';
 import { Arrow, CtaBand, Edge, LogoMarquee, PageHero, RevealImage, SectionHeader } from '../ui';
@@ -18,7 +17,6 @@ export const ItInfraPage: React.FC = () => {
         lines={IT_INFRA.heroLines as [string, string]}
         long
         intro={IT_INFRA.intro}
-        eyebrow="GSA MAS contract holder"
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Solutions' }, { label: 'IT Infra & Office Supplies' }]}
         actions={
           <>
@@ -34,15 +32,8 @@ export const ItInfraPage: React.FC = () => {
 
       <section className="site-light relative py-24 lg:py-32" aria-labelledby="waiting">
         <Edge color="white" />
-        <div className="site-container grid items-center gap-14 lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <div className="site-container">
           <SectionHeader title={IT_INFRA.waitingHeading} intro={IT_INFRA.waiting} id="waiting" />
-          {/* IT-02: GSA block */}
-          <div data-fade="0.2" className="border-t-2 border-site-red bg-site-paper p-10 text-center">
-            <img src={media('2024/07/gsa-1-1.png')} alt="GSA" loading="lazy" className="mx-auto h-20 w-auto mix-blend-multiply" />
-            <p className="mt-7 text-lg font-semibold text-s-strong">{COMPANY.legalName} is proud to be a contract holder of GSA.</p>
-            <p className="mt-6 text-sm text-s-muted">RedFort’s GSA MAS</p>
-            <p className="mt-1 font-display text-3xl font-bold tracking-tight text-s-strong">{COMPANY.gsaMas}</p>
-          </div>
         </div>
       </section>
 

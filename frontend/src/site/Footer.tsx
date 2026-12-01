@@ -66,14 +66,11 @@ export const Footer: React.FC = () => (
           <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-s-muted">
             Your partner in navigating the digital frontier. Empowering businesses with tailored IT solutions. Driving innovation, delivering excellence.
           </p>
-          <p className="mt-6 text-sm text-s-muted">
-            RedFort’s GSA MAS: <span className="font-semibold text-white">{COMPANY.gsaMas}</span>
-          </p>
           <a
             href={media(COMPANY.certificate)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 block max-w-sm text-sm font-semibold text-white underline decoration-site-red decoration-2 underline-offset-4 hover:decoration-white"
+            className="mt-6 block max-w-sm text-sm font-semibold text-white underline decoration-site-red decoration-2 underline-offset-4 hover:decoration-white"
           >
             Certified with ISO 9001:2015 and CMMI maturity level 1
             <ArrowUpRight className="ml-1 inline-block h-4 w-4 align-[-3px]" aria-hidden="true" />
