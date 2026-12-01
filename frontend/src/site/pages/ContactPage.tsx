@@ -146,7 +146,6 @@ export const ContactPage: React.FC = () => {
     <>
       <PageHero
         size="short"
-        scene
         slides={['2024/06/shot-handsome-businessman-explaining-project-his-colleagues-coworking-place-1024x683.jpg']}
         lines={CONTACT.heroLines as [string, string]}
         intro={CONTACT.intro}

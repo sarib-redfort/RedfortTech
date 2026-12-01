@@ -17,7 +17,6 @@ export const ItInfraPage: React.FC = () => {
         slides={['2025/09/infra-blog-2048x1452-1.jpeg']}
         lines={IT_INFRA.heroLines as [string, string]}
         long
-        scene
         intro={IT_INFRA.intro}
         eyebrow="GSA MAS contract holder"
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Solutions' }, { label: 'IT Infra & Office Supplies' }]}

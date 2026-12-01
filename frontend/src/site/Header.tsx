@@ -18,7 +18,6 @@ import {
 import { useRouter } from '../context/RouterContext';
 import { COMPANY, PRIMARY_NAV, SOLUTIONS_NAV, SolutionItem, isExternal, media, normalizePath } from './config';
 import { useQuote } from './lists';
-import { setScrollLocked } from './motion';
 import { Arrow, ExtLinkProps } from './ui';
 
 export const SOLUTION_ICONS: Record<SolutionItem['icon'], React.ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean }>> = {
@@ -246,7 +245,6 @@ export const Header: React.FC = () => {
     if (!drawer) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    setScrollLocked(true);
     drawerRef.current?.querySelector<HTMLElement>('a,button')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawer(false);
@@ -255,7 +253,6 @@ export const Header: React.FC = () => {
     const btn = menuBtnRef.current;
     return () => {
       document.body.style.overflow = prev;
-      setScrollLocked(false);
       window.removeEventListener('keydown', onKey);
       btn?.focus();
     };
@@ -409,7 +406,6 @@ export const Header: React.FC = () => {
           aria-modal="true"
           aria-label="Menu"
           inert={!drawer}
-          data-lenis-prevent=""
           className={`absolute right-0 top-0 flex h-full w-[min(24rem,90vw)] flex-col bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.65,0,.35,1)] ${
             drawer ? 'translate-x-0' : 'translate-x-full'
           }`}

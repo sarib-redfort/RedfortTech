@@ -12,14 +12,12 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ItInfraPage } from './pages/ItInfraPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { Preloader } from './Preloader';
-import { PageTransition } from './PageTransition';
 import { RequestQuotePage, WishlistPage } from './pages/QuotePages';
 import { SearchPage } from './pages/SearchPage';
 import { ServicePage } from './pages/ServicePage';
 import { startTrackers, trackPageview } from './trackers';
-import { usePageMotion, useSmoothScroll } from './motion';
-import { BackToTop, MicroInteractions, ScrollProgress } from './interactions';
+import { usePageMotion } from './motion';
+import { BackToTop, ScrollProgress, Spotlight } from './interactions';
 
 /** Old WooCommerce / WordPress URLs that now live elsewhere. */
 const REDIRECTS: Record<string, string> = {
@@ -104,7 +102,6 @@ export const SiteApp: React.FC = () => {
   }, [navigate]);
 
   useEffect(() => startTrackers(), []);
-  useSmoothScroll();
   // Home and search share '/', so the search flag is part of the key.
   const routeKey = normalizePath(currentPath) + (new URLSearchParams(search).has('s') ? '?s' : '');
   usePageMotion(routeKey);
@@ -127,10 +124,8 @@ export const SiteApp: React.FC = () => {
       >
         Skip to main content
       </a>
-      <Preloader />
-      <PageTransition routeKey={routeKey} />
       <ScrollProgress routeKey={routeKey} />
-      <MicroInteractions />
+      <Spotlight />
       <BackToTop routeKey={routeKey} />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
